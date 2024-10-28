@@ -129,6 +129,20 @@ public class AutoMain extends LinearOpMode {
         telemetry.update();
 
         //MAIN CODE UNDER HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
+        boolean basket = true;
+        boolean specimen = false;
+
+        waitForStart();
+        if(specimen){
+            forward(80.0,5.0);
+            turnRight(90);
+        }
+
+        if(basket){
+            left(20.0,2.0);
+            forward(120.0,10.0);
+        }
+
 
         telemetry.addData("Path", "Complete");
         telemetry.update();
