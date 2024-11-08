@@ -125,8 +125,8 @@ public class BlueBack extends LinearOpMode {
         }
 
         if(basket){
-            right(30.0,2.0);
-            forward(130.0,10.0);
+            forward(2.0,2.0);
+            turnRight(135.0);
         }
 
 
