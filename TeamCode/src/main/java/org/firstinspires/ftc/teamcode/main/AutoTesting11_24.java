@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.INTOTHEDEEP2024.main;
+package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -11,7 +11,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
 @Autonomous
-public class RedBack extends LinearOpMode {
+public class AutoTesting11_24 extends LinearOpMode {
 
     /* Declare OpMode members. */
     private DcMotor         leftDrive   = null;
@@ -47,7 +47,7 @@ public class RedBack extends LinearOpMode {
     static final double     COUNTS_PER_INCH         = (COUNTS_PER_MOTOR_REV * DRIVE_GEAR_REDUCTION) /
             (WHEEL_DIAMETER_INCHES * 3.1415);
 
-    // These constants define the desired driving/control characteristics
+    // These constants cd define the desired driving/control characteristics
     // They can/should be tweaked to suit the specific robot drive train.
     static final double     ARM_SPEED               = 0.6;
     static final double     DRIVE_SPEED             = 0.4;     // Max driving speed for better distance accuracy.
@@ -589,3 +589,5 @@ public class RedBack extends LinearOpMode {
         return orientation.getYaw(AngleUnit.DEGREES);
     }
 }
+
+
