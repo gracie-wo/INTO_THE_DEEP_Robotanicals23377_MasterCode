@@ -83,7 +83,7 @@ public class RedSpecimen extends LinearOpMode {
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
 
-        arm.setDirection(DcMotor.Direction.FORWARD);
+        arm.setDirection(DcMotor.Direction.REVERSE);
 
         /* The next two lines define Hub orientation.
          * The Default Orientation (shown) is when a hub is mounted horizontally with the printed logo pointing UP and the USB port pointing FORWARD.
@@ -124,8 +124,10 @@ public class RedSpecimen extends LinearOpMode {
         waitForStart();
 
         if(opModeIsActive()) {
-            arm.setPower(-1);
-            sleep(2000);
+              armDrive(12.0, 5.0);
+              armDrive(0, 5.0);
+              armDrive(-12.0, 5.0);
+
 //            forward(45, 5);
 //            //add arm going up, claw putting it on etc;
 //            left(30, 4);
@@ -137,6 +139,57 @@ public class RedSpecimen extends LinearOpMode {
     }
 
     //methods
+    public void armDrive(double armInches, double timeoutS) {
+
+        int armTarget;
+        double speed = 1;
+
+        // Ensure that the OpMode is still active
+        if (opModeIsActive()) {
+            // Determine new target position, and pass to motor controller
+            armTarget= arm.getCurrentPosition() + (int)(armInches * COUNTS_PER_INCH);
+
+
+            arm.setTargetPosition(armTarget);
+
+            // Turn On RUN_TO_POSITION
+            arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+
+            // reset the timeout time and start motion.
+            runtime.reset();
+            arm.setPower(Math.abs(speed));
+
+            // keep looping while we are still active, and there is time left, and both motors are running.
+            // Note: We use (isBusy() && isBusy()) in the loop test, which means that when EITHER motor hits
+            // its target position, the motion will stop.  This is "safer" in the event that the robot will
+            // always end the motion as soon as possible.
+            // However, if you require that BOTH motors have finished their moves before the robot continues
+            // onto the next step, use (isBusy() || isBusy()) in the loop test.
+            while (opModeIsActive() &&
+                    (runtime.seconds() < timeoutS) &&
+                    (arm.isBusy())) {
+
+                // Display it for the driver.
+                telemetry.addData("Running to",  " %7d", armTarget);
+                telemetry.addData("Currently at",  " at %7d",
+                        arm.getCurrentPosition());
+                telemetry.update();
+            }
+
+            // Stop all motion;
+            arm.setPower(0);
+
+
+            // Turn off RUN_TO_POSITION
+            arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            // rightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            // backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            // backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+            sleep(250);   // optional pause after each move.
+        }
+    }
     public void backwards (double inches, double timeoutS) {
 
         double leftInches = inches * -1;
