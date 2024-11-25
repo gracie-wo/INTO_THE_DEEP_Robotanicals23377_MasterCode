@@ -11,13 +11,15 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
 @Autonomous
-public class RedBack extends LinearOpMode {
+public class RedSpecimen extends LinearOpMode {
 
     /* Declare OpMode members. */
     private DcMotor         leftDrive   = null;
     private DcMotor         rightDrive  = null;
     private DcMotor         backRightDrive = null;
     private DcMotor         backLeftDrive = null;
+
+    private DcMotor         arm = null;
 
     private IMU             imu         = null;      // Control/Expansion Hub IMU
 
@@ -71,6 +73,8 @@ public class RedBack extends LinearOpMode {
         backRightDrive = hardwareMap.get(DcMotor.class, "backRight");
         backLeftDrive = hardwareMap.get(DcMotor.class, "backLeft");
 
+        arm = hardwareMap.get(DcMotor.class, "arm");
+
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // When run, this OpMode should start both motors driving forward. So adjust these two lines based on your first test drive.
         // Note: The settings here assume direct drive on left and right wheels.  Gear Reduction or 90 Deg drives may require direction flips
@@ -78,6 +82,8 @@ public class RedBack extends LinearOpMode {
         rightDrive.setDirection(DcMotor.Direction.FORWARD);
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+
+        arm.setDirection(DcMotor.Direction.FORWARD);
 
         /* The next two lines define Hub orientation.
          * The Default Orientation (shown) is when a hub is mounted horizontally with the printed logo pointing UP and the USB port pointing FORWARD.
@@ -114,21 +120,16 @@ public class RedBack extends LinearOpMode {
 
         telemetry.update();
 
-        //MAIN CODE UNDER HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
-        boolean basket = true;
-        boolean specimen = false;
-
+        //MAIN CODE UNDER HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         waitForStart();
-        if(specimen){
-            forward(80.0,5.0);
-            turnRight(90);
-        }
 
-        if(basket){
-            left(30.0,2.0);
-            forward(130.0,10.0);
+        if(opModeIsActive()) {
+            arm.setPower(-1);
+            sleep(2000);
+//            forward(45, 5);
+//            //add arm going up, claw putting it on etc;
+//            left(30, 4);
         }
-
 
         telemetry.addData("Path", "Complete");
         telemetry.update();

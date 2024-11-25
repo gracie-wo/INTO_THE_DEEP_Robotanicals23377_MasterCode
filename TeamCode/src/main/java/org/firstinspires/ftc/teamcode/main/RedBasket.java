@@ -11,7 +11,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
 @Autonomous
-public class BlueFront extends LinearOpMode {
+public class RedBasket extends LinearOpMode {
 
     /* Declare OpMode members. */
     private DcMotor         leftDrive   = null;
@@ -121,12 +121,12 @@ public class BlueFront extends LinearOpMode {
         waitForStart();
         if(specimen){
             forward(80.0,5.0);
-            turnRight(90);
+            turnLeft(90);
         }
 
         if(basket){
-            forward(130.0,5.0);
-            turnLeft(45.0);
+            forward(2.0,5.0);
+            turnRight(135.0);
         }
 
 
