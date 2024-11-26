@@ -18,6 +18,10 @@ public class TeleOpMain extends LinearOpMode {
         DcMotor frontRight = hardwareMap.dcMotor.get("frontRight");
         DcMotor backRight = hardwareMap.dcMotor.get("backRight");
 
+        //arm
+        DcMotor arm = hardwareMap.get(DcMotor.class, "arm");
+        arm.setDirection(DcMotor.Direction.REVERSE);
+
         // Reverse the right side motors. This may be wrong for your setup.
         // If your robot moves backwards when commanded to go forwards,
         // reverse the left side instead.
@@ -83,6 +87,16 @@ public class TeleOpMain extends LinearOpMode {
             backRight.setPower(backRightPower* 0.75);
 
             //EXTRA CONTROLS CODE DOWN HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+            if (gamepad1.dpad_up){
+                arm.setPower(0.2);
+                sleep(200);
+            }
+            if (gamepad1.dpad_down){
+                arm.setPower(-0.2);
+                sleep(200);
+            }
+
+
 
         }
     }
