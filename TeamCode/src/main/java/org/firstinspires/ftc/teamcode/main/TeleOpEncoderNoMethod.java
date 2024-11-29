@@ -6,11 +6,20 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 @TeleOp
-public class TeleOpEncoderTest extends LinearOpMode {
+public class TeleOpEncoderNoMethod extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
+        //encoder vars
+        ElapsedTime runtime = new ElapsedTime();
+        final double     COUNTS_PER_MOTOR_REV    = 537.7 ;   // eg: GoBILDA 312 RPM Yellow Jacket
+        final double     DRIVE_GEAR_REDUCTION    = 1.0 ;     // No External Gearing.
+        final double     WHEEL_DIAMETER_INCHES   = 4.0 ;     // For figuring circumference
+        final double     COUNTS_PER_INCH         = (COUNTS_PER_MOTOR_REV * DRIVE_GEAR_REDUCTION) /
+                (WHEEL_DIAMETER_INCHES * 3.1415);
+
         // Declare our motors
         // Make sure your ID's match your configuration
         DcMotor frontLeft = hardwareMap.dcMotor.get("frontLeft");
@@ -94,7 +103,55 @@ public class TeleOpEncoderTest extends LinearOpMode {
                 arm.setPower(1);
                 sleep(200);
 
-               arm.setPower(0);
+
+                int armTarget;
+                double speed = 0.5;
+
+                // Ensure that the OpMode is still active
+                if (opModeIsActive()) {
+                    // Determine new target position, and pass to motor controller
+                    armTarget= arm.getCurrentPosition() + (int)(0 * COUNTS_PER_INCH);
+
+
+                    arm.setTargetPosition(armTarget);
+
+                    // Turn On RUN_TO_POSITION
+                    arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+
+                    // reset the timeout time and start motion.
+                    runtime.reset();
+                    arm.setPower(Math.abs(speed));
+
+                    // keep looping while we are still active, and there is time left, and both motors are running.
+                    // Note: We use (isBusy() && isBusy()) in the loop test, which means that when EITHER motor hits
+                    // its target position, the motion will stop.  This is "safer" in the event that the robot will
+                    // always end the motion as soon as possible.
+                    // However, if you require that BOTH motors have finished their moves before the robot continues
+                    // onto the next step, use (isBusy() || isBusy()) in the loop test.
+                    while (opModeIsActive() &&
+                            (runtime.seconds() < 0.1) &&
+                            (arm.isBusy())) {
+
+                        // Display it for the driver.
+                        telemetry.addData("Running to",  " %7d", armTarget);
+                        telemetry.addData("Currently at",  " at %7d",
+                                arm.getCurrentPosition());
+                        telemetry.update();
+                    }
+
+                    // Stop all motion;
+                    arm.setPower(0);
+
+
+                    // Turn off RUN_TO_POSITION
+                    arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                    // rightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                    // backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                    // backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+                    sleep(250);   // optional pause after each move.
+                }
             }
 
 
