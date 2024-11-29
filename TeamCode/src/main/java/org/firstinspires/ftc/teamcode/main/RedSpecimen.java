@@ -112,11 +112,15 @@ public class RedSpecimen extends LinearOpMode {
         backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
+        arm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
         // Set the encoders for closed loop speed control, and reset the heading.
         leftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         rightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         imu.resetYaw();
 
@@ -126,9 +130,10 @@ public class RedSpecimen extends LinearOpMode {
         waitForStart();
 
         if(opModeIsActive()) {
-              armDrive(12.0, 5.0);
-              armDrive(0, 5.0);
-              armDrive(-12.0, 5.0);
+              armDrive(30.0, 1.0);
+
+              sleep(4000);
+              armDrive(-30.0, 1.0);
 
 //            forward(45, 5);
 //            //add arm going up, claw putting it on etc;
@@ -144,7 +149,7 @@ public class RedSpecimen extends LinearOpMode {
     public void armDrive(double armInches, double timeoutS) {
 
         int armTarget;
-        double speed = 1;
+        double speed = 0.5;
 
         // Ensure that the OpMode is still active
         if (opModeIsActive()) {
