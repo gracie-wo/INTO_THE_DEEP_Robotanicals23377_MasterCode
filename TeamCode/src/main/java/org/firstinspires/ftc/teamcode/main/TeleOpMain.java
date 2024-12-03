@@ -91,11 +91,12 @@ public class TeleOpMain extends LinearOpMode {
 
             //EXTRA CONTROLS CODE DOWN HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
             if (gamepad1.dpad_up){
-                arm.setPower(1);
-                sleep(200);
+                arm.setPower(0.75);
+                sleep(50);
 
-               arm.setPower(0);
+               arm.setPower(0.1);
             }
+
 
 
             if (gamepad1.dpad_down){
