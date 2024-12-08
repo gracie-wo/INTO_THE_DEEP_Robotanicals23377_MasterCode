@@ -103,7 +103,7 @@ public class TeleOpEncoderTest extends LinearOpMode {
                 arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
                 arm.setTargetPosition(500);
                 arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                arm.setPower(-0.5);
+                arm.setPower(-0.3);
             }
 
             if (gamepad1.dpad_down){
@@ -112,6 +112,22 @@ public class TeleOpEncoderTest extends LinearOpMode {
                 sleep(200);
 
                 arm.setPower(0);
+            }
+
+            if (gamepad1.left_bumper){
+                arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                int currentPosition = arm.getCurrentPosition();
+                arm.setTargetPosition(currentPosition - 100);
+                arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                arm.setPower(0.3);
+            }
+
+            if (gamepad1.right_bumper){
+                arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                int currentPosition = arm.getCurrentPosition();
+                arm.setTargetPosition(currentPosition + 100);
+                arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                arm.setPower(0.3);
             }
         }
 
