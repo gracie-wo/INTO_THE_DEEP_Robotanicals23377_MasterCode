@@ -1,12 +1,13 @@
 package org.firstinspires.ftc.teamcode.main;
 
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.util.ElapsedTime;
-import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
+
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
@@ -63,6 +64,7 @@ public class RedSpecimen extends LinearOpMode {
     static final double     P_TURN_GAIN            = 0.02;     // Larger is more responsive, but also less stable
     static final double     P_DRIVE_GAIN           = 0.03;     // Larger is more responsive, but also less stable
 
+    boolean canMove = false;
 
     @Override
     public void runOpMode() {
@@ -130,10 +132,15 @@ public class RedSpecimen extends LinearOpMode {
         waitForStart();
 
         if(opModeIsActive()) {
-              armDrive(30.0, 1.0);
-
-              sleep(4000);
-              armDrive(-30.0, 1.0);
+            armUp(700);
+            forward(0,5);
+            sleep(8000);
+            armDown(100);
+            forward(0,5);
+            sleep(8000);
+            armPosition(800);
+            forward(0,5);
+            sleep(4000);
 
 //            forward(45, 5);
 //            //add arm going up, claw putting it on etc;
@@ -146,57 +153,51 @@ public class RedSpecimen extends LinearOpMode {
     }
 
     //methods
-    public void armDrive(double armInches, double timeoutS) {
+    public void armPosition(int tickPosition) {
 
-        int armTarget;
-        double speed = 0.5;
-
-        // Ensure that the OpMode is still active
         if (opModeIsActive()) {
-            // Determine new target position, and pass to motor controller
-            armTarget= arm.getCurrentPosition() + (int)(armInches * COUNTS_PER_INCH);
+            arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
+            arm.setTargetPosition(tickPosition);
 
-            arm.setTargetPosition(armTarget);
-
-            // Turn On RUN_TO_POSITION
             arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
-
-            // reset the timeout time and start motion.
-            runtime.reset();
-            arm.setPower(Math.abs(speed));
-
-            // keep looping while we are still active, and there is time left, and both motors are running.
-            // Note: We use (isBusy() && isBusy()) in the loop test, which means that when EITHER motor hits
-            // its target position, the motion will stop.  This is "safer" in the event that the robot will
-            // always end the motion as soon as possible.
-            // However, if you require that BOTH motors have finished their moves before the robot continues
-            // onto the next step, use (isBusy() || isBusy()) in the loop test.
-            while (opModeIsActive() &&
-                    (runtime.seconds() < timeoutS) &&
-                    (arm.isBusy())) {
-
-                // Display it for the driver.
-                telemetry.addData("Running to",  " %7d", armTarget);
-                telemetry.addData("Currently at",  " at %7d",
-                        arm.getCurrentPosition());
-                telemetry.update();
-            }
-
-            // Stop all motion;
-            arm.setPower(0);
-
-
-            // Turn off RUN_TO_POSITION
-            arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            // rightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            // backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            // backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-
-            sleep(250);   // optional pause after each move.
+            arm.setPower(0.75);
         }
+
+        canMove = false;
     }
+
+    public void armUp(int armTicks) {
+
+        if (opModeIsActive()) {
+            arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+            arm.setTargetPosition(arm.getCurrentPosition() + armTicks);
+
+            arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+            arm.setPower(0.75);
+        }
+
+        canMove = false;
+    }
+
+    public void armDown(int armTicks) {
+
+        if (opModeIsActive()) {
+            arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+            arm.setTargetPosition(arm.getCurrentPosition() - armTicks);
+
+            arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+            arm.setPower(0.75);
+        }
+
+        canMove = false;
+    }
+
     public void backwards (double inches, double timeoutS) {
 
         double leftInches = inches * -1;
@@ -271,6 +272,8 @@ public class RedSpecimen extends LinearOpMode {
 
             sleep(250);   // optional pause after each move.
         }
+
+        canMove = true;
     }
 
     public void forward (double inches, double timeoutS) {
@@ -347,6 +350,8 @@ public class RedSpecimen extends LinearOpMode {
 
             sleep(250);   // optional pause after each move.
         }
+
+        canMove = true;
     }
 
     public void left (double inches, double timeoutS) {
@@ -424,6 +429,8 @@ public class RedSpecimen extends LinearOpMode {
 
             sleep(250);   // optional pause after each move.
         }
+
+        canMove = true;
     }
 
     public void right (double inches, double timeoutS) {
@@ -501,6 +508,8 @@ public class RedSpecimen extends LinearOpMode {
 
             sleep(250);   // optional pause after each move.
         }
+
+        canMove = true;
     }
 
     public void turnRight(double heading) {
@@ -533,6 +542,8 @@ public class RedSpecimen extends LinearOpMode {
 
         // Stop all motion;
         moveRobot(0, 0);
+
+        canMove = true;
     }
 
     public void turnLeft(double heading) {
@@ -564,6 +575,8 @@ public class RedSpecimen extends LinearOpMode {
 
         // Stop all motion;
         moveRobot(0, 0);
+
+        canMove = true;
     }
 
     public void holdHeading(double maxTurnSpeed, double heading, double holdTime) {

@@ -23,6 +23,8 @@ public class TeleOpMain extends LinearOpMode {
         arm.setDirection(DcMotor.Direction.REVERSE);
         arm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         arm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        arm.setTargetPosition(0);
+        arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         // Reverse the right side motors. This may be wrong for your setup.
@@ -89,21 +91,43 @@ public class TeleOpMain extends LinearOpMode {
             frontRight.setPower(frontRightPower* 0.75);
             backRight.setPower(backRightPower* 0.75);
 
-            //EXTRA CONTROLS CODE DOWN HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+            //EXTRA CONTROLS CODE DOWN HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
             if (gamepad1.dpad_up){
+                arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                arm.setTargetPosition(700);
+                arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 arm.setPower(0.75);
-                sleep(50);
-
-               arm.setPower(0.1);
             }
 
-
+            if (gamepad1.dpad_left){
+                arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                arm.setTargetPosition(500);
+                arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                arm.setPower(-0.3);
+            }
 
             if (gamepad1.dpad_down){
+                arm.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
                 arm.setPower(-0.75);
                 sleep(200);
 
                 arm.setPower(0);
+            }
+
+            if (gamepad1.left_bumper){
+                arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                int currentPosition = arm.getCurrentPosition();
+                arm.setTargetPosition(currentPosition - 100);
+                arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                arm.setPower(0.3);
+            }
+
+            if (gamepad1.right_bumper){
+                arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                int currentPosition = arm.getCurrentPosition();
+                arm.setTargetPosition(currentPosition + 100);
+                arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                arm.setPower(0.3);
             }
         }
 

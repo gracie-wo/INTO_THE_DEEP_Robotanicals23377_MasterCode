@@ -1,12 +1,13 @@
 package org.firstinspires.ftc.teamcode.main;
 
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.util.ElapsedTime;
-import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
+
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
@@ -18,6 +19,8 @@ public class BlueBasket extends LinearOpMode {
     private DcMotor         rightDrive  = null;
     private DcMotor         backRightDrive = null;
     private DcMotor         backLeftDrive = null;
+
+    private DcMotor         arm = null;
 
     private IMU             imu         = null;      // Control/Expansion Hub IMU
 
@@ -61,6 +64,7 @@ public class BlueBasket extends LinearOpMode {
     static final double     P_TURN_GAIN            = 0.02;     // Larger is more responsive, but also less stable
     static final double     P_DRIVE_GAIN           = 0.03;     // Larger is more responsive, but also less stable
 
+    boolean canMove = false;
 
     @Override
     public void runOpMode() {
@@ -71,6 +75,8 @@ public class BlueBasket extends LinearOpMode {
         backRightDrive = hardwareMap.get(DcMotor.class, "backRight");
         backLeftDrive = hardwareMap.get(DcMotor.class, "backLeft");
 
+        arm = hardwareMap.get(DcMotor.class, "arm");
+
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // When run, this OpMode should start both motors driving forward. So adjust these two lines based on your first test drive.
         // Note: The settings here assume direct drive on left and right wheels.  Gear Reduction or 90 Deg drives may require direction flips
@@ -78,6 +84,8 @@ public class BlueBasket extends LinearOpMode {
         rightDrive.setDirection(DcMotor.Direction.FORWARD);
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+
+        arm.setDirection(DcMotor.Direction.REVERSE);
 
         /* The next two lines define Hub orientation.
          * The Default Orientation (shown) is when a hub is mounted horizontally with the printed logo pointing UP and the USB port pointing FORWARD.
@@ -99,10 +107,14 @@ public class BlueBasket extends LinearOpMode {
         backRightDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         backLeftDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
+        arm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+
         leftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        arm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // Set the encoders for closed loop speed control, and reset the heading.
         leftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -110,25 +122,30 @@ public class BlueBasket extends LinearOpMode {
         backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
+        arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
         imu.resetYaw();
 
         telemetry.update();
 
-        //MAIN CODE UNDER HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
-        boolean basket = true;
-        boolean specimen = false;
-
+        //MAIN CODE UNDER HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         waitForStart();
-        if(specimen){
-            forward(80.0,5.0);
-            turnLeft(90);
-        }
 
-        if(basket){
-            forward(2.0,2.0);
-            turnRight(135.0);
-        }
+        if(opModeIsActive()) {
+            armUp(700);
+            forward(0,5);
+            sleep(8000);
+            armDown(100);
+            forward(0,5);
+            sleep(8000);
+            armPosition(800);
+            forward(0,5);
+            sleep(4000);
 
+//            forward(45, 5);
+//            //add arm going up, claw putting it on etc;
+//            left(30, 4);
+        }
 
         telemetry.addData("Path", "Complete");
         telemetry.update();
@@ -136,6 +153,51 @@ public class BlueBasket extends LinearOpMode {
     }
 
     //methods
+    public void armPosition(int tickPosition) {
+
+        if (opModeIsActive()) {
+            arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+            arm.setTargetPosition(tickPosition);
+
+            arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+            arm.setPower(0.75);
+        }
+
+        canMove = false;
+    }
+
+    public void armUp(int armTicks) {
+
+        if (opModeIsActive()) {
+            arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+            arm.setTargetPosition(arm.getCurrentPosition() + armTicks);
+
+            arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+            arm.setPower(0.75);
+        }
+
+        canMove = false;
+    }
+
+    public void armDown(int armTicks) {
+
+        if (opModeIsActive()) {
+            arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+            arm.setTargetPosition(arm.getCurrentPosition() - armTicks);
+
+            arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+            arm.setPower(0.75);
+        }
+
+        canMove = false;
+    }
+
     public void backwards (double inches, double timeoutS) {
 
         double leftInches = inches * -1;
@@ -210,6 +272,8 @@ public class BlueBasket extends LinearOpMode {
 
             sleep(250);   // optional pause after each move.
         }
+
+        canMove = true;
     }
 
     public void forward (double inches, double timeoutS) {
@@ -286,6 +350,8 @@ public class BlueBasket extends LinearOpMode {
 
             sleep(250);   // optional pause after each move.
         }
+
+        canMove = true;
     }
 
     public void left (double inches, double timeoutS) {
@@ -363,6 +429,8 @@ public class BlueBasket extends LinearOpMode {
 
             sleep(250);   // optional pause after each move.
         }
+
+        canMove = true;
     }
 
     public void right (double inches, double timeoutS) {
@@ -440,6 +508,8 @@ public class BlueBasket extends LinearOpMode {
 
             sleep(250);   // optional pause after each move.
         }
+
+        canMove = true;
     }
 
     public void turnRight(double heading) {
@@ -472,6 +542,8 @@ public class BlueBasket extends LinearOpMode {
 
         // Stop all motion;
         moveRobot(0, 0);
+
+        canMove = true;
     }
 
     public void turnLeft(double heading) {
@@ -503,6 +575,8 @@ public class BlueBasket extends LinearOpMode {
 
         // Stop all motion;
         moveRobot(0, 0);
+
+        canMove = true;
     }
 
     public void holdHeading(double maxTurnSpeed, double heading, double holdTime) {
