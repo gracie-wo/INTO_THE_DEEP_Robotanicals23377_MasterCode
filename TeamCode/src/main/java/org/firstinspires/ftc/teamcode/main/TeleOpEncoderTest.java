@@ -86,10 +86,10 @@ public class TeleOpEncoderTest extends LinearOpMode {
             double frontRightPower = (rotY - rotX - rx) / denominator;
             double backRightPower = (rotY + rotX - rx) / denominator;
 
-            // frontLeft.setPower(frontLeftPower* 0.75);
-            // backLeft.setPower(backLeftPower* 0.75);
-            // frontRight.setPower(frontRightPower* 0.75);
-            // backRight.setPower(backRightPower* 0.75);
+             frontLeft.setPower(frontLeftPower* 0.75);
+             backLeft.setPower(backLeftPower* 0.75);
+             frontRight.setPower(frontRightPower* 0.75);
+             backRight.setPower(backRightPower* 0.75);
 
             //EXTRA CONTROLS CODE DOWN HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
             if (gamepad1.dpad_up){
