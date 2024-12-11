@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.main;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -20,6 +22,13 @@ public class TeleOpMain extends LinearOpMode {
 
         //arm
         DcMotor arm = hardwareMap.get(DcMotor.class, "arm");
+
+        Servo armStick = hardwareMap.get(Servo.class, "armStick");
+        Servo claw = hardwareMap.get(Servo.class, "claw");
+
+        DcMotor chain = hardwareMap.dcMotor.get("chain");
+        DcMotor hanging = hardwareMap.dcMotor.get("hanging");
+
         arm.setDirection(DcMotor.Direction.REVERSE);
         arm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         arm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -86,10 +95,10 @@ public class TeleOpMain extends LinearOpMode {
             double frontRightPower = (rotY - rotX - rx) / denominator;
             double backRightPower = (rotY + rotX - rx) / denominator;
 
-            frontLeft.setPower(frontLeftPower* 0.75);
-            backLeft.setPower(backLeftPower* 0.75);
-            frontRight.setPower(frontRightPower* 0.75);
-            backRight.setPower(backRightPower* 0.75);
+            // frontLeft.setPower(frontLeftPower* 0.75);
+            // backLeft.setPower(backLeftPower* 0.75);
+            // frontRight.setPower(frontRightPower* 0.75);
+            // backRight.setPower(backRightPower* 0.75);
 
             //EXTRA CONTROLS CODE DOWN HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
             if (gamepad1.dpad_up){
@@ -128,6 +137,59 @@ public class TeleOpMain extends LinearOpMode {
                 arm.setTargetPosition(currentPosition + 100);
                 arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 arm.setPower(0.3);
+            }
+
+            if(gamepad1.b){
+                claw.setPosition(0.4);
+                telemetry.addData(">", "Open");
+                telemetry.update();
+            }
+
+            if(gamepad1.a){
+                claw.setPosition(0.6);
+                telemetry.addData(">", "Close");
+                telemetry.update();
+            }
+
+            if(gamepad1.y){
+                armStick.setPosition(1);
+                telemetry.addData(">", "Close");
+                telemetry.update();
+            }
+
+            if(gamepad1.x){
+                armStick.setPosition(0.55);
+                telemetry.addData(">", "Close");
+                telemetry.update();
+            }
+
+            //hanging - gamepad2
+            if(gamepad2.dpad_right){
+                chain.setPower(1);
+                sleep(100);
+
+                chain.setPower(0);
+            }
+
+            if(gamepad2.dpad_left){
+                chain.setPower(-1);
+                sleep(100);
+
+                chain.setPower(0);
+            }
+
+            if(gamepad2.dpad_up){
+                hanging.setPower(0.75);
+                sleep(00);
+
+                hanging.setPower(0);
+            }
+
+            if(gamepad2.dpad_down){
+                hanging.setPower(-0.75);
+                sleep(100);
+
+                hanging.setPower(0);
             }
         }
 
