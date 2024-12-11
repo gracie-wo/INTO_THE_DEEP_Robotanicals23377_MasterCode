@@ -21,11 +21,9 @@ public class BlueSpecimen extends LinearOpMode {
     private DcMotor         backLeftDrive = null;
 
     private DcMotor         arm = null;
-
     private IMU             imu         = null;      // Control/Expansion Hub IMU
 
     private double          headingError  = 0;
-
     // These variable are declared here (as class members) so they can be updated in various methods,
     // but still be displayed by sendTelemetry()
     private double  targetHeading = 0;
@@ -132,28 +130,45 @@ public class BlueSpecimen extends LinearOpMode {
         waitForStart();
 
         if(opModeIsActive()) {
-//            forward();
-//            armPosition(spec position);
-//            armDown();
+            forward(40, 5);
+            armPosition(700);
+            //move arm forward
+            armDown(100);
 //            openClaw();
-//            armPosition(0);
-//            backwards();
-//            right();
-//            turnRight(180);
-//            foward(); ????
+            armDown(600);
+            armPosition(0);
+            backwards(15, 5);
+            right(80, 5);
+            turnRight(180);
+            forward(10, 5);
 //            closeClaw();
-//            backwards();
-//            right();
-//            turnRight(180);
-//            forward();
-//            armPosition(spec position);
-//            armDown();
+            backwards(10, 5);
+            right(80, 5);
+            turnRight(0);
+            forward(40, 5);
+            armPosition(700);
+            // move arm forward
+            armDown(100);
 //            openClaw();
-//            armPosition(0);
-//            right();
-//            forward();
-//            right();
-//            backwards();
+            armDown(600);
+            armPosition(0);
+            backwards(15, 5);
+            right(58, 5);
+            turnRight(180);
+            forward(10, 5);
+//            closeClaw();
+            backwards(10, 5);
+            right(58, 5);
+            turnRight(0);
+            forward(40, 5);
+            armPosition(700);
+            // move arm forward
+            armDown(100);
+//            openClaw();
+            armDown(600);
+            armPosition(0);
+
+
 //
 //            done
 
@@ -529,19 +544,18 @@ public class BlueSpecimen extends LinearOpMode {
 
     public void turnRight(double heading) {
         double maxTurnSpeed = TURN_SPEED;
-        heading *= -1;
+        heading = heading * -1;
 
-        leftDrive.setDirection(DcMotor.Direction.FORWARD);
-        rightDrive.setDirection(DcMotor.Direction.REVERSE);
-        backRightDrive.setDirection(DcMotor.Direction.REVERSE);
-        backLeftDrive.setDirection(DcMotor.Direction.FORWARD);
+        leftDrive.setDirection(DcMotor.Direction.REVERSE);
+        rightDrive.setDirection(DcMotor.Direction.FORWARD);
+        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
 
         // Run getSteeringCorrection() once to pre-calculate the current error
         getSteeringCorrection(heading, P_DRIVE_GAIN);
 
         // keep looping while we are still active, and not on heading.
         while (opModeIsActive() && (Math.abs(headingError) > HEADING_THRESHOLD)) {
-
             // Determine required steering to keep on heading
             turnSpeed = getSteeringCorrection(heading, P_TURN_GAIN);
 
@@ -557,9 +571,9 @@ public class BlueSpecimen extends LinearOpMode {
 
         // Stop all motion;
         moveRobot(0, 0);
-
-        canMove = true;
     }
+
+
 
     public void turnLeft(double heading) {
         double maxTurnSpeed = TURN_SPEED;
@@ -574,7 +588,6 @@ public class BlueSpecimen extends LinearOpMode {
 
         // keep looping while we are still active, and not on heading.
         while (opModeIsActive() && (Math.abs(headingError) > HEADING_THRESHOLD)) {
-
             // Determine required steering to keep on heading
             turnSpeed = getSteeringCorrection(heading, P_TURN_GAIN);
 
@@ -590,9 +603,8 @@ public class BlueSpecimen extends LinearOpMode {
 
         // Stop all motion;
         moveRobot(0, 0);
-
-        canMove = true;
     }
+
 
     public void holdHeading(double maxTurnSpeed, double heading, double holdTime) {
 
