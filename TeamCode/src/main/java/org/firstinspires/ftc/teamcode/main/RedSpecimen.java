@@ -132,8 +132,43 @@ public class RedSpecimen extends LinearOpMode {
         waitForStart();
 
         if(opModeIsActive()) {
-             forward(48, 10);
-//             armPosition(basketPosition);
+            forward(40, 5);
+            armPosition(700);
+            //move arm forward
+            armDown(100);
+//            openClaw();
+            armDown(600);
+            armPosition(0);
+            backwards(15, 5);
+            right(80, 5);
+            turnRight(180);
+            forward(10, 5);
+//            closeClaw();
+            backwards(10, 5);
+            right(80, 5);
+            turnRight(0);
+            forward(20, 5);
+            armPosition(700);
+            // move arm forward
+            armDown(100);
+//            openClaw();
+            armDown(600);
+            armPosition(0);
+            backwards(15, 5);
+            right(58, 5);
+            turnRight(180);
+            forward(10, 5);
+//            closeClaw();
+            backwards(10, 5);
+            right(58, 5);
+            turnRight(0);
+            forward(40, 5);
+            armPosition(700);
+            // move arm forward
+            armDown(100);
+//            openClaw();
+            armDown(600);
+            armPosition(0);
 
 //            forward(45, 5);
 //            //add arm going up, claw putting it on etc;

@@ -145,7 +145,7 @@ public class BlueSpecimen extends LinearOpMode {
             backwards(10, 5);
             right(80, 5);
             turnRight(0);
-            forward(40, 5);
+            forward(20, 5);
             armPosition(700);
             // move arm forward
             armDown(100);
