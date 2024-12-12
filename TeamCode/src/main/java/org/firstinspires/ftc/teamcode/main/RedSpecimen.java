@@ -12,7 +12,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
 @Autonomous
-public class RedSpecimen extends LinearOpMode {
+public class BlueTest3 extends LinearOpMode {
 
     /* Declare OpMode members. */
     private DcMotor         leftDrive   = null;
@@ -21,11 +21,9 @@ public class RedSpecimen extends LinearOpMode {
     private DcMotor         backLeftDrive = null;
 
     private DcMotor         arm = null;
-
     private IMU             imu         = null;      // Control/Expansion Hub IMU
 
     private double          headingError  = 0;
-
     // These variable are declared here (as class members) so they can be updated in various methods,
     // but still be displayed by sendTelemetry()
     private double  targetHeading = 0;
@@ -53,7 +51,7 @@ public class RedSpecimen extends LinearOpMode {
     // These constants define the desired driving/control characteristics
     // They can/should be tweaked to suit the specific robot drive train.
     static final double     ARM_SPEED               = 0.6;
-    static final double     DRIVE_SPEED             = 0.4;     // Max driving speed for better distance accuracy.
+    static final double     DRIVE_SPEED             = 0.5;     // Max driving speed for better distance accuracy.
     static final double     TURN_SPEED              = 0.4;     // Max Turn speed to limit turn rate
     static final double     HEADING_THRESHOLD       = 1.0 ;    // How close must the heading get to the target before moving to next step.
     // Requiring more accuracy (a smaller number) will often make the turn take longer to get into the final position.
@@ -132,7 +130,7 @@ public class RedSpecimen extends LinearOpMode {
         waitForStart();
 
         if(opModeIsActive()) {
-            forward(40, 5);
+            forward(45, 5);
             armPosition(700);
             //move arm forward
             armDown(100);
@@ -140,9 +138,9 @@ public class RedSpecimen extends LinearOpMode {
             armDown(600);
             armPosition(0);
             backwards(15, 5);
-            right(80, 5);
+            right(80, 10);
             turnRight(180);
-            forward(10, 5);
+            forward(15, 10);
 //            closeClaw();
             backwards(10, 5);
             right(80, 5);
@@ -155,20 +153,24 @@ public class RedSpecimen extends LinearOpMode {
             armDown(600);
             armPosition(0);
             backwards(15, 5);
-            right(58, 5);
+            right(70, 10);
             turnRight(180);
-            forward(10, 5);
+            forward(15, 5);
 //            closeClaw();
-            backwards(10, 5);
-            right(58, 5);
-            turnRight(0);
-            forward(40, 5);
-            armPosition(700);
+//            backwards(10, 5);
+//            right(58, 5);
+//            turnRight(0);
+//            forward(40, 5);
+//            armPosition(700);
             // move arm forward
-            armDown(100);
+//            armDown(100);
 //            openClaw();
-            armDown(600);
-            armPosition(0);
+//            armDown(600);http://192.168.43.1:8080/java/editor.html?/src/org/firstinspires/ftc/teamcode/BlueTest3.java
+//            armPosition(0);
+
+
+//
+//            done
 
 //            forward(45, 5);
 //            //add arm going up, claw putting it on etc;
@@ -540,36 +542,6 @@ public class RedSpecimen extends LinearOpMode {
         canMove = true;
     }
 
-    public void turnLeft(double heading) {
-        double maxTurnSpeed = TURN_SPEED;
-
-        leftDrive.setDirection(DcMotor.Direction.REVERSE);
-        rightDrive.setDirection(DcMotor.Direction.FORWARD);
-        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
-        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
-
-        // Run getSteeringCorrection() once to pre-calculate the current error
-        getSteeringCorrection(heading, P_DRIVE_GAIN);
-
-        // keep looping while we are still active, and not on heading.
-        while (opModeIsActive() && (Math.abs(headingError) > HEADING_THRESHOLD)) {
-            // Determine required steering to keep on heading
-            turnSpeed = getSteeringCorrection(heading, P_TURN_GAIN);
-
-            // Clip the speed to the maximum permitted value.
-            turnSpeed = Range.clip(turnSpeed, -maxTurnSpeed, maxTurnSpeed);
-
-            // Pivot in place by applying the turning correction
-            moveRobot(0, turnSpeed);
-
-            // Display drive status for the driver.
-            sendTelemetry(false);
-        }
-
-        // Stop all motion;
-        moveRobot(0, 0);
-    }
-
     public void turnRight(double heading) {
         double maxTurnSpeed = TURN_SPEED;
         heading = heading * -1;
@@ -600,6 +572,39 @@ public class RedSpecimen extends LinearOpMode {
         // Stop all motion;
         moveRobot(0, 0);
     }
+
+
+
+    public void turnLeft(double heading) {
+        double maxTurnSpeed = TURN_SPEED;
+
+        leftDrive.setDirection(DcMotor.Direction.REVERSE);
+        rightDrive.setDirection(DcMotor.Direction.FORWARD);
+        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+
+        // Run getSteeringCorrection() once to pre-calculate the current error
+        getSteeringCorrection(heading, P_DRIVE_GAIN);
+
+        // keep looping while we are still active, and not on heading.
+        while (opModeIsActive() && (Math.abs(headingError) > HEADING_THRESHOLD)) {
+            // Determine required steering to keep on heading
+            turnSpeed = getSteeringCorrection(heading, P_TURN_GAIN);
+
+            // Clip the speed to the maximum permitted value.
+            turnSpeed = Range.clip(turnSpeed, -maxTurnSpeed, maxTurnSpeed);
+
+            // Pivot in place by applying the turning correction
+            moveRobot(0, turnSpeed);
+
+            // Display drive status for the driver.
+            sendTelemetry(false);
+        }
+
+        // Stop all motion;
+        moveRobot(0, 0);
+    }
+
 
     public void holdHeading(double maxTurnSpeed, double heading, double holdTime) {
 
