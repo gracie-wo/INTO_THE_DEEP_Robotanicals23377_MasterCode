@@ -51,7 +51,7 @@ public class BlueSpecimen extends LinearOpMode {
     // These constants define the desired driving/control characteristics
     // They can/should be tweaked to suit the specific robot drive train.
     static final double     ARM_SPEED               = 0.6;
-    static final double     DRIVE_SPEED             = 0.4;     // Max driving speed for better distance accuracy.
+    static final double     DRIVE_SPEED             = 0.5;     // Max driving speed for better distance accuracy.
     static final double     TURN_SPEED              = 0.4;     // Max Turn speed to limit turn rate
     static final double     HEADING_THRESHOLD       = 1.0 ;    // How close must the heading get to the target before moving to next step.
     // Requiring more accuracy (a smaller number) will often make the turn take longer to get into the final position.
@@ -130,7 +130,7 @@ public class BlueSpecimen extends LinearOpMode {
         waitForStart();
 
         if(opModeIsActive()) {
-            forward(40, 5);
+            forward(45, 5);
             armPosition(700);
             //move arm forward
             armDown(100);
@@ -138,9 +138,9 @@ public class BlueSpecimen extends LinearOpMode {
             armDown(600);
             armPosition(0);
             backwards(15, 5);
-            right(80, 5);
+            right(80, 10);
             turnRight(180);
-            forward(10, 5);
+            forward(15, 10);
 //            closeClaw();
             backwards(10, 5);
             right(80, 5);
@@ -153,20 +153,20 @@ public class BlueSpecimen extends LinearOpMode {
             armDown(600);
             armPosition(0);
             backwards(15, 5);
-            right(58, 5);
+            right(70, 10);
             turnRight(180);
-            forward(10, 5);
+            forward(15, 5);
 //            closeClaw();
-            backwards(10, 5);
-            right(58, 5);
-            turnRight(0);
-            forward(40, 5);
-            armPosition(700);
+//            backwards(10, 5);
+//            right(58, 5);
+//            turnRight(0);
+//            forward(40, 5);
+//            armPosition(700);
             // move arm forward
-            armDown(100);
+//            armDown(100);
 //            openClaw();
-            armDown(600);
-            armPosition(0);
+//            armDown(600);http://192.168.43.1:8080/java/editor.html?/src/org/firstinspires/ftc/teamcode/BlueTest3.java
+//            armPosition(0);
 
 
 //
