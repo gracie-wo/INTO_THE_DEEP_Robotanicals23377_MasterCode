@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.main;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+// import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -25,9 +25,6 @@ public class TeleOpMain extends LinearOpMode {
 
         Servo armStick = hardwareMap.get(Servo.class, "armStick");
         Servo claw = hardwareMap.get(Servo.class, "claw");
-
-        DcMotor chain = hardwareMap.dcMotor.get("chain");
-        DcMotor hanging = hardwareMap.dcMotor.get("hanging");
 
         arm.setDirection(DcMotor.Direction.REVERSE);
         arm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -95,15 +92,15 @@ public class TeleOpMain extends LinearOpMode {
             double frontRightPower = (rotY - rotX - rx) / denominator;
             double backRightPower = (rotY + rotX - rx) / denominator;
 
-            // frontLeft.setPower(frontLeftPower* 0.75);
-            // backLeft.setPower(backLeftPower* 0.75);
-            // frontRight.setPower(frontRightPower* 0.75);
-            // backRight.setPower(backRightPower* 0.75);
+            frontLeft.setPower(frontLeftPower* 0.75);
+            backLeft.setPower(backLeftPower* 0.75);
+            frontRight.setPower(frontRightPower* 0.75);
+            backRight.setPower(backRightPower* 0.75);
 
             //EXTRA CONTROLS CODE DOWN HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
             if (gamepad1.dpad_up){
                 arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                arm.setTargetPosition(700);
+                arm.setTargetPosition(900);
                 arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 arm.setPower(0.75);
             }
@@ -152,7 +149,7 @@ public class TeleOpMain extends LinearOpMode {
             }
 
             if(gamepad1.y){
-                armStick.setPosition(1);
+                armStick.setPosition(0.86);
                 telemetry.addData(">", "Close");
                 telemetry.update();
             }
@@ -165,31 +162,31 @@ public class TeleOpMain extends LinearOpMode {
 
             //hanging - gamepad2
             if(gamepad2.dpad_right){
-                chain.setPower(1);
+                //chain.setPower(1);
                 sleep(100);
 
-                chain.setPower(0);
+                //chain.setPower(0);
             }
 
             if(gamepad2.dpad_left){
-                chain.setPower(-1);
+                //chain.setPower(-1);
                 sleep(100);
 
-                chain.setPower(0);
+                //chain.setPower(0);
             }
 
             if(gamepad2.dpad_up){
-                hanging.setPower(0.75);
+                //hanging.setPower(0.75);
                 sleep(00);
 
-                hanging.setPower(0);
+                //hanging.setPower(0);
             }
 
             if(gamepad2.dpad_down){
-                hanging.setPower(-0.75);
+                //hanging.setPower(-0.75);
                 sleep(100);
 
-                hanging.setPower(0);
+                //hanging.setPower(0);
             }
         }
 
