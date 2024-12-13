@@ -132,19 +132,29 @@ public class BlueBasket extends LinearOpMode {
         waitForStart();
 
         if(opModeIsActive()) {
-            armUp(700);
-            forward(0,5);
-            sleep(8000);
-            armDown(100);
-            forward(0,5);
-            sleep(8000);
-            armPosition(800);
-            forward(0,5);
-            sleep(4000);
-
-//            forward(45, 5);
-//            //add arm going up, claw putting it on etc;
-//            left(30, 4);
+             forward(55, 10);
+             //basket
+             forward(0, 30);
+             sleep(500);
+             backwards(7, 5);
+             right(15, 5);
+             turnRight(81);
+             //pickup
+             turnLeft(135);
+             forward(10, 5);
+             //basket
+             turnRight(135);
+             forward(15, 5);
+             //pickup
+             turnLeft(150);
+             forward(9, 5);
+             //basket
+             turnRight(150);
+             forward(15, 5);
+             //pickup
+             turnRight(180);
+             forward(10, 5);
+//            basket
         }
 
         telemetry.addData("Path", "Complete");
