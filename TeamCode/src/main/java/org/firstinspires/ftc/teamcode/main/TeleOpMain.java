@@ -136,13 +136,13 @@ public class TeleOpMain extends LinearOpMode {
                 arm.setPower(0.3);
             }
 
-            if(gamepad1.b){
+            if(gamepad1.a){
                 claw.setPosition(0.4);
                 telemetry.addData(">", "Open");
                 telemetry.update();
             }
 
-            if(gamepad1.a){
+            if(gamepad1.b){
                 claw.setPosition(0.6);
                 telemetry.addData(">", "Close");
                 telemetry.update();

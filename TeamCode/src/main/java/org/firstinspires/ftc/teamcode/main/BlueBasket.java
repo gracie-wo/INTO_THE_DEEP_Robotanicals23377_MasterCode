@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
@@ -21,6 +22,9 @@ public class BlueBasket extends LinearOpMode {
     private DcMotor         backLeftDrive = null;
 
     private DcMotor         arm = null;
+
+    private Servo           armStick = null;
+    private Servo           claw = null;
 
     private IMU             imu         = null;      // Control/Expansion Hub IMU
 
@@ -53,7 +57,7 @@ public class BlueBasket extends LinearOpMode {
     // These constants define the desired driving/control characteristics
     // They can/should be tweaked to suit the specific robot drive train.
     static final double     ARM_SPEED               = 0.6;
-    static final double     DRIVE_SPEED             = 0.4;     // Max driving speed for better distance accuracy.
+    static final double     DRIVE_SPEED             = 0.6;     // Max driving speed for better distance accuracy.
     static final double     TURN_SPEED              = 0.4;     // Max Turn speed to limit turn rate
     static final double     HEADING_THRESHOLD       = 1.0 ;    // How close must the heading get to the target before moving to next step.
     // Requiring more accuracy (a smaller number) will often make the turn take longer to get into the final position.
@@ -77,6 +81,9 @@ public class BlueBasket extends LinearOpMode {
 
         arm = hardwareMap.get(DcMotor.class, "arm");
 
+        armStick = hardwareMap.get(Servo.class, "armStick");
+        claw = hardwareMap.get(Servo.class, "claw");
+
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // When run, this OpMode should start both motors driving forward. So adjust these two lines based on your first test drive.
         // Note: The settings here assume direct drive on left and right wheels.  Gear Reduction or 90 Deg drives may require direction flips
@@ -93,7 +100,7 @@ public class BlueBasket extends LinearOpMode {
          * To Do:  EDIT these two lines to match YOUR mounting configuration.
          */
         RevHubOrientationOnRobot.LogoFacingDirection logoDirection = RevHubOrientationOnRobot.LogoFacingDirection.UP;
-        RevHubOrientationOnRobot.UsbFacingDirection  usbDirection  = RevHubOrientationOnRobot.UsbFacingDirection.LEFT;
+        RevHubOrientationOnRobot.UsbFacingDirection  usbDirection  = RevHubOrientationOnRobot.UsbFacingDirection.BACKWARD;
         RevHubOrientationOnRobot orientationOnRobot = new RevHubOrientationOnRobot(logoDirection, usbDirection);
 
         // Now initialize the IMU with this mounting orientation
@@ -132,29 +139,60 @@ public class BlueBasket extends LinearOpMode {
         waitForStart();
 
         if(opModeIsActive()) {
-             forward(55, 10);
-             //basket
-             forward(0, 30);
-             sleep(500);
-             backwards(7, 5);
-             right(15, 5);
-             turnRight(81);
-             //pickup
-             turnLeft(135);
-             forward(10, 5);
-             //basket
-             turnRight(135);
-             forward(15, 5);
-             //pickup
-             turnLeft(150);
-             forward(9, 5);
-             //basket
-             turnRight(150);
-             forward(15, 5);
-             //pickup
-             turnRight(180);
-             forward(10, 5);
-//            basket
+            armStick(true);
+            // claw(true);
+            forward(60, 10);
+            turnLeft(53);
+            forward(0,10);
+            // armPosition(1000);
+            // sleep(10000);
+            // armStick(false);
+            // forward(0,10);
+            // claw(false);
+            // forward(0,10);
+            // armStick(true);
+            // forward(0, 10);
+            // armPosition(0);
+
+
+            turnRight(77);
+            left(6.7, 10);
+            forward(8.5, 10);
+            claw(false);
+            armStick(false);
+            forward(0,10);
+            sleep(1000);
+            claw(true);
+            forward(0,10);
+            armStick(true);
+            turnLeft(58);
+            left(10, 10);
+            forward(7, 10);
+
+            // //basket
+            // forward(0, 30);
+            // sleep(500);
+            // backwards(7, 5);
+            // right(15, 5);
+            // turnRight(90);
+            // //pickup
+            // forward(0, 10);
+            // turnLeft(35);
+            // forward(10, 5);
+            // //basket
+            // turnRight(90);
+            // left(10, 10);
+            // forward(15, 5);
+            // //pickup
+            // turnLeft(70);
+            // forward(10, 5);
+            // //basket
+//              turnRight(90);
+//              forward(15, 5);
+//              //pickup
+//              turnLeft(80);
+//              forward(10, 5);
+// //            basket
         }
 
         telemetry.addData("Path", "Complete");
@@ -163,6 +201,25 @@ public class BlueBasket extends LinearOpMode {
     }
 
     //methods
+
+    //armStick
+    public void armStick(boolean up){
+        if(up){
+            armStick.setPosition(0.92);
+        } else {
+            armStick.setPosition(0.55);
+        }
+    }
+
+    //claw
+    public void claw(boolean close){
+        if(close){
+            claw.setPosition(0.4);
+        } else {
+            claw.setPosition(0.7);
+        }
+    }
+
     public void armPosition(int tickPosition) {
 
         if (opModeIsActive()) {
