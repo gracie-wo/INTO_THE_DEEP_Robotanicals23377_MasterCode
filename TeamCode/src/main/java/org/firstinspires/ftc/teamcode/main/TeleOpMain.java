@@ -100,16 +100,26 @@ public class TeleOpMain extends LinearOpMode {
             //EXTRA CONTROLS CODE DOWN HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
             if (gamepad1.dpad_up){
                 arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                arm.setTargetPosition(900);
+                arm.setTargetPosition(420);
+                arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                arm.setPower(1);
+            }
+
+            if(gamepad1.dpad_right){
+                arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                arm.setTargetPosition(230);
                 arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 arm.setPower(1);
             }
 
             if (gamepad1.dpad_left){
                 arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                arm.setTargetPosition(500);
+                arm.setTargetPosition(80);
                 arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                arm.setPower(-0.3);
+                arm.setPower(-0.75);
+
+                sleep(1000);
+                claw.setPosition(0.6);
             }
 
             if (gamepad1.dpad_down){
@@ -137,13 +147,13 @@ public class TeleOpMain extends LinearOpMode {
             }
 
             if(gamepad1.a){
-                claw.setPosition(0.4);
+                claw.setPosition(0.6);
                 telemetry.addData(">", "Open");
                 telemetry.update();
             }
 
             if(gamepad1.b){
-                claw.setPosition(0.6);
+                claw.setPosition(0.4);
                 telemetry.addData(">", "Close");
                 telemetry.update();
             }
@@ -161,33 +171,30 @@ public class TeleOpMain extends LinearOpMode {
             }
 
             //hanging - gamepad2
-            if(gamepad2.dpad_right){
-                //chain.setPower(1);
-                sleep(100);
+//            if(gamepad2.a && gamepad2.y){
+//                latch.setPosition(0.75);
+//
+//                sleep(1000);
+//                telemetry.addData(">", "latch down");
+//                telemetry.update();
+//
+//                sleep(200);
+//            }
+//
+//            if(gamepad2.dpad_up){
+//                hang.setPower(0.2);
+//                sleep(100);
+//
+//                hang.setPower(0);
+//            }
+//
+//            if(gamepad2.dpad_down){
+//                hang.setPower(-0.2);
+//                sleep(100);
+//
+//                hang.setPower(0);
+//            }
 
-                //chain.setPower(0);
-            }
-
-            if(gamepad2.dpad_left){
-                //chain.setPower(-1);
-                sleep(100);
-
-                //chain.setPower(0);
-            }
-
-            if(gamepad2.dpad_up){
-                //hanging.setPower(0.75);
-                sleep(00);
-
-                //hanging.setPower(0);
-            }
-
-            if(gamepad2.dpad_down){
-                //hanging.setPower(-0.75);
-                sleep(100);
-
-                //hanging.setPower(0);
-            }
         }
 
 

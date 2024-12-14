@@ -141,6 +141,9 @@ public class RedSpecimen extends LinearOpMode {
 
         telemetry.update();
 
+        armStick(true);
+        claw(true);
+
         //MAIN CODE UNDER HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         waitForStart();
 
@@ -148,15 +151,17 @@ public class RedSpecimen extends LinearOpMode {
             armStick(true);
             claw(true);
             forward(35, 5);
-            armPosition(550);
-            sleep(4300);
-            forward(4.5, 10);
+            armPosition(230);
+            sleep(1000);
+            forward(6, 10);
+            sleep(1000);
             armDown(150);
             sleep(1000);
             claw(false);
             armPosition(0);
-            backwards(39.5, 10);
-            right(46, 10);
+            backwards(36, 10);
+            right(50, 10);
+
 //             armDown(600);
 //             armPosition(0);
 //             backwards(15, 5);
@@ -263,7 +268,7 @@ public class RedSpecimen extends LinearOpMode {
 
             arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
-            arm.setPower(0.75);
+            arm.setPower(1);
         }
 
         canMove = false;

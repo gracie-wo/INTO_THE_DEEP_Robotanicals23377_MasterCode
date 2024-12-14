@@ -135,29 +135,32 @@ public class BlueBasket extends LinearOpMode {
 
         telemetry.update();
 
+        claw(true);
+        armStick(true);
+
         //MAIN CODE UNDER HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         waitForStart();
 
         if(opModeIsActive()) {
             armStick(true);
-            // claw(true);
+            claw(true);
             forward(60, 10);
             turnLeft(53);
             forward(0,10);
-            // armPosition(1000);
-            // sleep(10000);
-            // armStick(false);
-            // forward(0,10);
-            // claw(false);
-            // forward(0,10);
-            // armStick(true);
-            // forward(0, 10);
-            // armPosition(0);
+            armPosition(420);
+            sleep(1000);
+            armStick(false);
+            forward(0,10);
+            claw(false);
+            forward(0,10);
+            armStick(true);
+            forward(0, 10);
+            armPosition(0);
 
 
             turnRight(77);
             left(6.7, 10);
-            forward(8.5, 10);
+            forward(9.5, 10);
             claw(false);
             armStick(false);
             forward(0,10);
@@ -168,6 +171,24 @@ public class BlueBasket extends LinearOpMode {
             turnLeft(58);
             left(10, 10);
             forward(7, 10);
+            armPosition(420);
+            sleep(1000);
+            armStick(false);
+            forward(0,10);
+            claw(false);
+            forward(0,10);
+            armStick(true);
+            forward(0, 10);
+            armPosition(0);
+
+            turnRight(110);
+            forward(80, 20);
+            turnRight(160);
+            armPosition(150);
+            sleep(1000);
+            claw(true);
+            forward(10, 10);
+
 
             // //basket
             // forward(0, 30);
