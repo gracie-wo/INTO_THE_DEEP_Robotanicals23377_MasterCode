@@ -150,7 +150,7 @@ public class RedSpecimen extends LinearOpMode {
         if(opModeIsActive()) {
             armStick(true);
             claw(true);
-            forward(35, 5);
+            forward(37, 5);
             armPosition(230);
             sleep(1000);
             forward(6, 10);
