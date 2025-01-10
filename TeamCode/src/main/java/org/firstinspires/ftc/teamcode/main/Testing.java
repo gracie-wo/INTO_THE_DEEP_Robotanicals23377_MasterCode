@@ -6,10 +6,9 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
-import com.qualcomm.robotcore.hardware.Servo;
 
 @TeleOp
-public class TeleOpMain extends LinearOpMode {
+public class Testing extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
         // Declare our motors
@@ -27,13 +26,6 @@ public class TeleOpMain extends LinearOpMode {
         //arm
         DcMotor arm = hardwareMap.get(DcMotor.class, "arm");
 
-        Servo armStick = hardwareMap.get(Servo.class, "armStick");
-        Servo claw = hardwareMap.get(Servo.class, "claw");
-
-        DcMotor hanging = hardwareMap.get(DcMotor.class, "hanging");
-        Servo latch = hardwareMap.get(Servo.class, "latch");
-
-        arm.setDirection(DcMotor.Direction.REVERSE);
         arm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         arm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         arm.setTargetPosition(0);
@@ -58,10 +50,6 @@ public class TeleOpMain extends LinearOpMode {
 
         telemetry.addData("Status", "Initialized");
         telemetry.update();
-
-        claw.setPosition(0.53);
-        armStick.setPosition(0.86);
-        //ADDLATCH!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
         waitForStart();
 
@@ -110,6 +98,19 @@ public class TeleOpMain extends LinearOpMode {
 
             //EXTRA CONTROLS CODE DOWN HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
+            if (gamepad1.dpad_up){
+                arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                arm.setTargetPosition(800);
+                arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                arm.setPower(1);
+            }
+
+            if (gamepad1.dpad_down){
+                arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                arm.setTargetPosition(0);
+                arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                arm.setPower(1);
+            }
 
 
 
