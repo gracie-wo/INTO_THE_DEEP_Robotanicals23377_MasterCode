@@ -142,78 +142,12 @@ public class RedBasket extends LinearOpMode {
         waitForStart();
 
         if(opModeIsActive()) {
-            armStick(true);
-            claw(true);
-            forward(60, 10);
-            turnLeft(53);
-            forward(0,10);
-            armPosition(420);
-            sleep(1000);
-            armStick(false);
-            forward(0,10);
-            claw(false);
-            forward(0,10);
-            armStick(true);
-            forward(0, 10);
-            armPosition(0);
 
 
-            turnRight(77);
-            left(6.7, 10);
-            forward(9.5, 10);
-            claw(false);
-            armStick(false);
-            forward(0,10);
-            sleep(1000);
-            claw(true);
-            forward(0,10);
-            armStick(true);
-            turnLeft(58);
-            left(10, 10);
-            forward(7, 10);
-            armPosition(420);
-            sleep(1000);
-            armStick(false);
-            forward(0,10);
-            claw(false);
-            forward(0,10);
-            armStick(true);
-            forward(0, 10);
-            armPosition(0);
-
-            turnRight(110);
-            forward(80, 20);
-            turnRight(160);
-            armPosition(150);
-            sleep(1000);
-            claw(true);
-            forward(10, 10);
 
 
-            // //basket
-            // forward(0, 30);
-            // sleep(500);
-            // backwards(7, 5);
-            // right(15, 5);
-            // turnRight(90);
-            // //pickup
-            // forward(0, 10);
-            // turnLeft(35);
-            // forward(10, 5);
-            // //basket
-            // turnRight(90);
-            // left(10, 10);
-            // forward(15, 5);
-            // //pickup
-            // turnLeft(70);
-            // forward(10, 5);
-            // //basket
-//              turnRight(90);
-//              forward(15, 5);
-//              //pickup
-//              turnLeft(80);
-//              forward(10, 5);
-// //            basket
+
+
         }
 
         telemetry.addData("Path", "Complete");

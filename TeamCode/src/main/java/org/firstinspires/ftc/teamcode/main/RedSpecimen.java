@@ -1,14 +1,6 @@
 package org.firstinspires.ftc.teamcode.main;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.hardware.IMU;
-import com.qualcomm.robotcore.util.ElapsedTime;
-import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
-import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -148,60 +140,10 @@ public class RedSpecimen extends LinearOpMode {
         waitForStart();
 
         if(opModeIsActive()) {
-            armStick(true);
-            claw(true);
-            forward(37, 5);
-            armPosition(220);
-            sleep(1000);
-            forward(8, 10);
-            sleep(1000);
-            armDown(150);
-            sleep(1000);
-            claw(false);
-            armPosition(0);
-            backwards(36, 10);
-            right(50, 10);
-
-//             armDown(600);
-//             armPosition(0);
-//             backwards(15, 5);
-//             right(80, 10);
-//             turnRight(180);
-//             forward(15, 10);
-// //            closeClaw();
-//             backwards(10, 5);
-//             right(80, 5);
-//             turnRight(0);
-//             forward(20, 5);
-//             armPosition(700);
-//             // move arm forward
-//             armDown(100);
-// //            openClaw();
-//             armDown(600);
-//             armPosition(0);
-//             backwards(15, 5);
-//             right(70, 10);
-//             turnRight(180);
-//             forward(15, 5);
-//            closeClaw();
-//            backwards(10, 5);
-//            right(58, 5);
-//            turnRight(0);
-//            forward(40, 5);
-//            armPosition(700);
-            // move arm forward
-//            armDown(100);
-//            openClaw();
-//            armDown(600);http://192.168.43.1:8080/java/editor.html?/src/org/firstinspires/ftc/teamcode/BlueTest3.java
-//            armPosition(0);
 
 
-//
-//            done
 
-//            forward(45, 5);
-//            //add arm going up, claw putting it on etc;
-//            left(30, 4);
+
         }
 
         telemetry.addData("Path", "Complete");
