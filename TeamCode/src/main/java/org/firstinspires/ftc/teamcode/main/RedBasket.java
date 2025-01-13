@@ -21,15 +21,13 @@ public class RedBasket extends LinearOpMode {
     private DcMotor         backRightDrive = null;
     private DcMotor         backLeftDrive = null;
 
-    private DcMotor         arm = null;
-
-    private Servo           armStick = null;
-    private Servo           claw = null;
+    private DcMotor         FRArm = null;
+    private DcMotor         FLArm = null;
+    private DcMotor         sampleArm = null;
 
     private IMU             imu         = null;      // Control/Expansion Hub IMU
 
     private double          headingError  = 0;
-
     // These variable are declared here (as class members) so they can be updated in various methods,
     // but still be displayed by sendTelemetry()
     private double  targetHeading = 0;
@@ -79,10 +77,11 @@ public class RedBasket extends LinearOpMode {
         backRightDrive = hardwareMap.get(DcMotor.class, "backRight");
         backLeftDrive = hardwareMap.get(DcMotor.class, "backLeft");
 
-        arm = hardwareMap.get(DcMotor.class, "arm");
+        FRArm = hardwareMap.get(DcMotor.class, "FRArm");
+        FLArm = hardwareMap.get(DcMotor.class, "FLArm");
 
-        armStick = hardwareMap.get(Servo.class, "armStick");
-        claw = hardwareMap.get(Servo.class, "claw");
+        sampleArm = hardwareMap.get(DcMotor.class, "sampleArm");
+
 
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // When run, this OpMode should start both motors driving forward. So adjust these two lines based on your first test drive.
@@ -92,7 +91,6 @@ public class RedBasket extends LinearOpMode {
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
 
-        arm.setDirection(DcMotor.Direction.REVERSE);
 
         /* The next two lines define Hub orientation.
          * The Default Orientation (shown) is when a hub is mounted horizontally with the printed logo pointing UP and the USB port pointing FORWARD.
@@ -108,20 +106,26 @@ public class RedBasket extends LinearOpMode {
         imu = hardwareMap.get(IMU.class, "imu");
         imu.initialize(new IMU.Parameters(orientationOnRobot));
 
-        // Ensure the robot is stationary.  Reset the encoders and set the motors to BRAKE mode. Changing to float
+        // Ensure the robot is stationary.  Reset the encoders and set the motors to BRAKE mode
         leftDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         rightDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         backRightDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         backLeftDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
-        arm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        FRArm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        FLArm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+
+        sampleArm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
         leftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         rightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
-        arm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        FRArm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        FLArm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        sampleArm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // Set the encoders for closed loop speed control, and reset the heading.
         leftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -129,22 +133,20 @@ public class RedBasket extends LinearOpMode {
         backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        sampleArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         imu.resetYaw();
 
         telemetry.update();
 
-        claw(true);
-        armStick(true);
 
         //MAIN CODE UNDER HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         waitForStart();
 
         if(opModeIsActive()) {
-            forward(2,5);
-            diagonalLeft(8,10);
-            diagonalRight(8,10);
 
 
 
@@ -158,65 +160,92 @@ public class RedBasket extends LinearOpMode {
     }
 
     //methods
-
     //armStick
-    public void armStick(boolean up){
-        if(up){
-            armStick.setPosition(0.92);
-        } else {
-            armStick.setPosition(0.55);
-        }
-    }
 
-    //claw
-    public void claw(boolean close){
-        if(close){
-            claw.setPosition(0.4);
-        } else {
-            claw.setPosition(0.7);
-        }
-    }
-
-    public void armPosition(int tickPosition) {
+    public void sampleArmPosition(int tickPosition) {
 
         if (opModeIsActive()) {
-            arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-
-            arm.setTargetPosition(tickPosition);
-
-            arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-
-            arm.setPower(0.75);
+            sampleArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            sampleArm.setTargetPosition(tickPosition);
+            sampleArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            sampleArm.setPower(1);
         }
 
         canMove = false;
     }
 
-    public void armUp(int armTicks) {
+    public void frontArmPosition(int tickPosition) {
 
         if (opModeIsActive()) {
-            arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            FRArm.setTargetPosition(tickPosition);
+            FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            FRArm.setPower(1);
 
-            arm.setTargetPosition(arm.getCurrentPosition() + armTicks);
 
-            arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            FLArm.setTargetPosition(tickPosition);
+            FLArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            FLArm.setPower(1);
 
-            arm.setPower(0.75);
         }
 
         canMove = false;
     }
 
-    public void armDown(int armTicks) {
+    public void frontArmUp(int armTicks) {
 
         if (opModeIsActive()) {
-            arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            FRArm.setTargetPosition(FRArm.getCurrentPosition() + armTicks);
+            FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            FRArm.setPower(0.75);
 
-            arm.setTargetPosition(arm.getCurrentPosition() - armTicks);
+            FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            FLArm.setTargetPosition(FRArm.getCurrentPosition() + armTicks);
+            FLArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            FLArm.setPower(0.75);
+        }
 
-            arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        canMove = false;
+    }
 
-            arm.setPower(0.75);
+    public void sampleArmOut(int armTicks) {
+
+        if (opModeIsActive()) {
+            sampleArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            sampleArm.setTargetPosition(FRArm.getCurrentPosition() + armTicks);
+            sampleArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            sampleArm.setPower(0.75);
+        }
+
+        canMove = false;
+    }
+
+    public void frontArmDown(int armTicks) {
+
+        if (opModeIsActive()) {
+            FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            FRArm.setTargetPosition(FRArm.getCurrentPosition() - armTicks);
+            FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            FRArm.setPower(1);
+
+            FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            FLArm.setTargetPosition(FRArm.getCurrentPosition() - armTicks);
+            FLArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            FLArm.setPower(1);
+        }
+
+        canMove = false;
+    }
+
+    public void sampleArmIn(int armTicks) {
+
+        if (opModeIsActive()) {
+            sampleArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            sampleArm.setTargetPosition(FRArm.getCurrentPosition() - armTicks);
+            sampleArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            sampleArm.setPower(1);
         }
 
         canMove = false;
@@ -300,7 +329,161 @@ public class RedBasket extends LinearOpMode {
         canMove = true;
     }
 
-    public void diagonalRight (double inches, double timeoutS) {
+    public void forward (double inches, double timeoutS) {
+
+        double leftInches = inches;
+        double rightInches = inches;
+        double speed = DRIVE_SPEED;
+
+        leftDrive.setDirection(DcMotor.Direction.REVERSE);
+        rightDrive.setDirection(DcMotor.Direction.FORWARD);
+        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+
+        int newLeftTarget;
+        int newRightTarget;
+        int backRightTarget;
+        int backLeftTarget;
+
+        // Ensure that the OpMode is still active
+        if (opModeIsActive()) {
+
+            // Determine new target position, and pass to motor controller
+            newLeftTarget = leftDrive.getCurrentPosition() + (int)(leftInches * COUNTS_PER_INCH);
+            newRightTarget = rightDrive.getCurrentPosition() + (int)(rightInches * COUNTS_PER_INCH);
+            backRightTarget = backRightDrive.getCurrentPosition() + (int)(rightInches * COUNTS_PER_INCH);
+            backLeftTarget = backLeftDrive.getCurrentPosition() + (int)(leftInches * COUNTS_PER_INCH);
+
+            leftDrive.setTargetPosition(newLeftTarget);
+            rightDrive.setTargetPosition(newRightTarget);
+            backLeftDrive.setTargetPosition(backLeftTarget);
+            backRightDrive.setTargetPosition(backRightTarget);
+
+            // Turn On RUN_TO_POSITION
+            leftDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            rightDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            backLeftDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            backRightDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+            // reset the timeout time and start motion.
+            runtime.reset();
+            leftDrive.setPower(Math.abs(speed));
+            rightDrive.setPower(Math.abs(speed));
+            backLeftDrive.setPower(Math.abs(speed));
+            backRightDrive.setPower(Math.abs(speed));
+
+            // keep looping while we are still active, and there is time left, and both motors are running.
+            // Note: We use (isBusy() && isBusy()) in the loop test, which means that when EITHER motor hits
+            // its target position, the motion will stop.  This is "safer" in the event that the robot will
+            // always end the motion as soon as possible.
+            // However, if you require that BOTH motors have finished their moves before the robot continues
+            // onto the next step, use (isBusy() || isBusy()) in the loop test.
+            while (opModeIsActive() &&
+                    (runtime.seconds() < timeoutS) &&
+                    (leftDrive.isBusy() && rightDrive.isBusy())) {
+
+                // Display it for the driver.
+                telemetry.addData("Running to",  " %7d :%7d", newLeftTarget,  newRightTarget);
+                telemetry.addData("Currently at",  " at %7d :%7d",
+                        leftDrive.getCurrentPosition(), rightDrive.getCurrentPosition());
+                telemetry.update();
+            }
+
+            // Stop all motion;
+            leftDrive.setPower(0);
+            rightDrive.setPower(0);
+            backLeftDrive.setPower(0);
+            backRightDrive.setPower(0);
+
+            // Turn off RUN_TO_POSITION
+            leftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            rightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+            sleep(250);   // optional pause after each move.
+        }
+    }
+
+    public void backwardDL (double inches, double timeoutS) {
+
+        double leftInches = inches * -1;
+        double rightInches = inches * -1;
+        double speed = DRIVE_SPEED;
+
+        leftDrive.setDirection(DcMotor.Direction.REVERSE);
+        rightDrive.setDirection(DcMotor.Direction.FORWARD);
+        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+
+        int newLeftTarget;
+        int newRightTarget;
+        int backRightTarget;
+        int backLeftTarget;
+
+        // Ensure that the OpMode is still active
+        if (opModeIsActive()) {
+
+            // Determine new target position, and pass to motor controller
+            newLeftTarget = leftDrive.getCurrentPosition() + (int)(leftInches * COUNTS_PER_INCH);
+            newRightTarget = rightDrive.getCurrentPosition() + (int)(rightInches * COUNTS_PER_INCH);
+            backRightTarget = backRightDrive.getCurrentPosition() + (int)(rightInches * COUNTS_PER_INCH);
+            backLeftTarget = backLeftDrive.getCurrentPosition() + (int)(leftInches * COUNTS_PER_INCH);
+
+            leftDrive.setTargetPosition(newLeftTarget);
+            rightDrive.setTargetPosition(newRightTarget);
+            backLeftDrive.setTargetPosition(backLeftTarget);
+            backRightDrive.setTargetPosition(backRightTarget);
+
+            // Turn On RUN_TO_POSITION
+            leftDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            rightDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            backLeftDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            backRightDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+            // reset the timeout time and start motion.
+            runtime.reset();
+            leftDrive.setPower(Math.abs(speed));
+            rightDrive.setPower(0);
+            backLeftDrive.setPower(0);
+            backRightDrive.setPower(Math.abs(speed));
+
+            // keep looping while we are still active, and there is time left, and both motors are running.
+            // Note: We use (isBusy() && isBusy()) in the loop test, which means that when EITHER motor hits
+            // its target position, the motion will stop.  This is "safer" in the event that the robot will
+            // always end the motion as soon as possible.
+            // However, if you require that BOTH motors have finished their moves before the robot continues
+            // onto the next step, use (isBusy() || isBusy()) in the loop test.
+            while (opModeIsActive() &&
+                    (runtime.seconds() < timeoutS) &&
+                    (leftDrive.isBusy() && rightDrive.isBusy())) {
+
+                // Display it for the driver.
+                telemetry.addData("Running to",  " %7d :%7d", newLeftTarget,  newRightTarget);
+                telemetry.addData("Currently at",  " at %7d :%7d",
+                        leftDrive.getCurrentPosition(), rightDrive.getCurrentPosition());
+                telemetry.update();
+            }
+
+            // Stop all motion;
+            leftDrive.setPower(0);
+            rightDrive.setPower(0);
+            backLeftDrive.setPower(0);
+            backRightDrive.setPower(0);
+
+            // Turn off RUN_TO_POSITION
+            leftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            rightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+            sleep(250);   // optional pause after each move.
+        }
+
+        canMove = true;
+    }
+
+    public void forwardDR (double inches, double timeoutS) {
 
         double leftInches = inches;
         double rightInches = inches;
@@ -378,7 +561,7 @@ public class RedBasket extends LinearOpMode {
         canMove = true;
     }
 
-    public void diagonalLeft (double inches, double timeoutS) {
+    public void forwardDL (double inches, double timeoutS) {
 
         double leftInches = inches;
         double rightInches = inches;
@@ -456,16 +639,15 @@ public class RedBasket extends LinearOpMode {
         canMove = true;
     }
 
+    public void backwardDR (double inches, double timeoutS) {
 
-    public void forward (double inches, double timeoutS) {
-
-        double leftInches = inches;
-        double rightInches = inches;
+        double leftInches = inches * -1;
+        double rightInches = inches * -1;
         double speed = DRIVE_SPEED;
 
-        leftDrive.setDirection(DcMotor.Direction.REVERSE);
+        leftDrive.setDirection(DcMotor.Direction.FORWARD);
         rightDrive.setDirection(DcMotor.Direction.FORWARD);
-        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        backRightDrive.setDirection(DcMotor.Direction.REVERSE);
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
 
         int newLeftTarget;
@@ -495,10 +677,10 @@ public class RedBasket extends LinearOpMode {
 
             // reset the timeout time and start motion.
             runtime.reset();
-            leftDrive.setPower(Math.abs(speed));
+            leftDrive.setPower(0);
             rightDrive.setPower(Math.abs(speed));
             backLeftDrive.setPower(Math.abs(speed));
-            backRightDrive.setPower(Math.abs(speed));
+            backRightDrive.setPower(0);
 
             // keep looping while we are still active, and there is time left, and both motors are running.
             // Note: We use (isBusy() && isBusy()) in the loop test, which means that when EITHER motor hits
@@ -534,6 +716,7 @@ public class RedBasket extends LinearOpMode {
 
         canMove = true;
     }
+
 
     public void left (double inches, double timeoutS) {
 
@@ -693,36 +876,6 @@ public class RedBasket extends LinearOpMode {
         canMove = true;
     }
 
-    public void turnLeft(double heading) {
-        double maxTurnSpeed = TURN_SPEED;
-
-        leftDrive.setDirection(DcMotor.Direction.REVERSE);
-        rightDrive.setDirection(DcMotor.Direction.FORWARD);
-        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
-        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
-
-        // Run getSteeringCorrection() once to pre-calculate the current error
-        getSteeringCorrection(heading, P_DRIVE_GAIN);
-
-        // keep looping while we are still active, and not on heading.
-        while (opModeIsActive() && (Math.abs(headingError) > HEADING_THRESHOLD)) {
-            // Determine required steering to keep on heading
-            turnSpeed = getSteeringCorrection(heading, P_TURN_GAIN);
-
-            // Clip the speed to the maximum permitted value.
-            turnSpeed = Range.clip(turnSpeed, -maxTurnSpeed, maxTurnSpeed);
-
-            // Pivot in place by applying the turning correction
-            moveRobot(0, turnSpeed);
-
-            // Display drive status for the driver.
-            sendTelemetry(false);
-        }
-
-        // Stop all motion;
-        moveRobot(0, 0);
-    }
-
     public void turnRight(double heading) {
         double maxTurnSpeed = TURN_SPEED;
         heading = heading * -1;
@@ -753,6 +906,39 @@ public class RedBasket extends LinearOpMode {
         // Stop all motion;
         moveRobot(0, 0);
     }
+
+
+
+    public void turnLeft(double heading) {
+        double maxTurnSpeed = TURN_SPEED;
+
+        leftDrive.setDirection(DcMotor.Direction.REVERSE);
+        rightDrive.setDirection(DcMotor.Direction.FORWARD);
+        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+
+        // Run getSteeringCorrection() once to pre-calculate the current error
+        getSteeringCorrection(heading, P_DRIVE_GAIN);
+
+        // keep looping while we are still active, and not on heading.
+        while (opModeIsActive() && (Math.abs(headingError) > HEADING_THRESHOLD)) {
+            // Determine required steering to keep on heading
+            turnSpeed = getSteeringCorrection(heading, P_TURN_GAIN);
+
+            // Clip the speed to the maximum permitted value.
+            turnSpeed = Range.clip(turnSpeed, -maxTurnSpeed, maxTurnSpeed);
+
+            // Pivot in place by applying the turning correction
+            moveRobot(0, turnSpeed);
+
+            // Display drive status for the driver.
+            sendTelemetry(false);
+        }
+
+        // Stop all motion;
+        moveRobot(0, 0);
+    }
+
 
     public void holdHeading(double maxTurnSpeed, double heading, double holdTime) {
 

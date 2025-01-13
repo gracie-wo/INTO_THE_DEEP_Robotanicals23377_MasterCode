@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
 
 @TeleOp
-public class Testing extends LinearOpMode {
+public class TeleOpMain extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
         // Declare our motors
@@ -24,13 +24,28 @@ public class Testing extends LinearOpMode {
         backRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
         //arm
-        DcMotor arm = hardwareMap.get(DcMotor.class, "arm");
+        DcMotor FRArm = hardwareMap.get(DcMotor.class, "FRArm");
+        DcMotor FLArm = hardwareMap.get(DcMotor.class, "FLArm");
 
-        arm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        arm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        arm.setTargetPosition(0);
-        arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-        arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        DcMotor sampleArm = hardwareMap.get(DcMotor.class, "sampleArm");
+
+        FRArm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        FRArm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        FRArm.setTargetPosition(0);
+        FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        FLArm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        FLArm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        FLArm.setTargetPosition(0);
+        FLArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        sampleArm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        sampleArm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        sampleArm.setTargetPosition(0);
+        sampleArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        sampleArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         // Reverse the right side motors. This may be wrong for your setup.
         // If your robot moves backwards when commanded to go forwards,
@@ -99,17 +114,52 @@ public class Testing extends LinearOpMode {
             //EXTRA CONTROLS CODE DOWN HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
             if (gamepad1.dpad_up){
-                arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                arm.setTargetPosition(800);
-                arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                arm.setPower(1);
+                sampleArm.setPower(0.5);
             }
 
             if (gamepad1.dpad_down){
-                arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                arm.setTargetPosition(0);
-                arm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                arm.setPower(1);
+                sampleArm.setPower(-0.5);
+            }
+
+            if (gamepad1.dpad_right){
+                sampleArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                sampleArm.setTargetPosition(0);
+                sampleArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                sampleArm.setPower(1);
+            }
+
+            if (gamepad2.dpad_up){
+                FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                FRArm.setTargetPosition(800);
+                FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                FRArm.setPower(1);
+
+                FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                FLArm.setTargetPosition(800);
+                FLArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                FLArm.setPower(1);
+            }
+
+            if (gamepad2.dpad_right){
+                FRArm.setPower(1);
+                FLArm.setPower(1);
+            }
+
+            if (gamepad2.dpad_left){
+                FRArm.setPower(-1);
+                FLArm.setPower(-1);
+            }
+
+            if (gamepad2.dpad_down){
+                FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                FRArm.setTargetPosition(0);
+                FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                FRArm.setPower(1);
+
+                FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                FLArm.setTargetPosition(0);
+                FLArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                FLArm.setPower(1);
             }
 
 
