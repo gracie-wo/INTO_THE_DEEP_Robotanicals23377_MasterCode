@@ -160,6 +160,7 @@ public class RedSpecimen extends LinearOpMode {
     }
 
     //methods
+
     //armStick
 
     public void sampleArmPosition(int tickPosition) {

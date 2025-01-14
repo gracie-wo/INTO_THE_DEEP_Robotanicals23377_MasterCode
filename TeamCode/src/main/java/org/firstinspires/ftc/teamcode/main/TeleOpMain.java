@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.hardware.Servo;
 
 @TeleOp
 public class TeleOpMain extends LinearOpMode {
@@ -28,6 +29,9 @@ public class TeleOpMain extends LinearOpMode {
         DcMotor FLArm = hardwareMap.get(DcMotor.class, "FLArm");
 
         DcMotor sampleArm = hardwareMap.get(DcMotor.class, "sampleArm");
+
+        Servo frontClawR = hardwareMap.get(Servo.class, "frontClawR");
+        Servo frontClawL = hardwareMap.get(Servo.class, "frontClawL");
 
         FRArm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         FRArm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -126,6 +130,16 @@ public class TeleOpMain extends LinearOpMode {
                 sampleArm.setTargetPosition(0);
                 sampleArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 sampleArm.setPower(1);
+            }
+
+            if(gamepad1.a){
+                frontClawL.setPosition(0);
+                frontClawR.setPosition(0);
+            }
+
+            if(gamepad1.b){
+                frontClawL.setPosition(1);
+                frontClawR.setPosition(1);
             }
 
             if (gamepad2.dpad_up){
