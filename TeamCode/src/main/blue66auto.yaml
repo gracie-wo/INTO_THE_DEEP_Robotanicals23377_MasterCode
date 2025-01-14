@@ -1,0 +1,51 @@
+---
+startPose:
+  x: -72.0
+  y: -9.0
+  heading: 0.0
+startTangent: 0.0
+waypoints:
+- position:
+    x: -39.0
+    y: 0.0
+  heading: 0.0
+  tangent: 0.0
+  interpolationType: "TANGENT"
+- position:
+    x: -15.0
+    y: -48.0
+  heading: 0.0
+  tangent: 0.0
+  interpolationType: "TANGENT"
+- position:
+    x: -63.0
+    y: -48.0
+  heading: 0.0
+  tangent: 0.0
+  interpolationType: "TANGENT"
+- position:
+    x: -39.0
+    y: -5.0
+  heading: 0.0
+  tangent: 1.0471975511965976
+  interpolationType: "TANGENT"
+- position:
+    x: 0.0
+    y: 6.0
+  heading: 0.0
+  tangent: 0.0
+  interpolationType: "TANGENT"
+- position:
+    x: -15.0
+    y: -60.0
+  heading: 0.0
+  tangent: 0.0
+  interpolationType: "TANGENT"
+- position:
+    x: -63.0
+    y: -48.0
+  heading: 0.0
+  tangent: 0.0
+  interpolationType: "TANGENT"
+resolution: 0.25
+version: 1
