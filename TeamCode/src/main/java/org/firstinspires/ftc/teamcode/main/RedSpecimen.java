@@ -3,9 +3,11 @@ package org.firstinspires.ftc.teamcode.main;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
@@ -25,6 +27,18 @@ public class RedSpecimen extends LinearOpMode {
     private DcMotor         FLArm = null;
     private DcMotor         sampleArm = null;
     private DcMotor         hanging = null;
+
+    private Servo         intakeR = null;
+    private Servo         intakeL = null;
+
+    private Servo         frontRodR = null;
+    private Servo         frontRodL = null;
+
+    private CRServo         rodRotateL = null;
+    private CRServo         rodRotateR = null;
+
+    private Servo         rodIntakeR = null;
+    private Servo         rodIntakeL = null;
 
 
     private IMU             imu         = null;      // Control/Expansion Hub IMU
@@ -89,6 +103,17 @@ public class RedSpecimen extends LinearOpMode {
 
         hanging = hardwareMap.get(DcMotor.class, "hanging");
 
+        intakeR = hardwareMap.get(Servo.class, "frontClawR");
+        intakeL = hardwareMap.get(Servo.class, "frontClawL");
+
+        frontRodR = hardwareMap.get(Servo.class, "frontRodR");
+        frontRodL = hardwareMap.get(Servo.class, "frontRodL");
+
+        rodRotateL = hardwareMap.get(CRServo.class, "rodRotateL");
+        rodRotateR = hardwareMap.get(CRServo.class, "rodRotateR");
+
+        rodIntakeR = hardwareMap.get(Servo.class, "rodIntakeR");
+        rodIntakeL = hardwareMap.get(Servo.class, "rodIntakeL");
 
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // When run, this OpMode should start both motors driving forward. So adjust these two lines based on your first test drive.
@@ -169,8 +194,59 @@ public class RedSpecimen extends LinearOpMode {
     }
 
     //methods
-    //armStick
+    public void intakeRotate (String position){
+        if(position.equals("down")){
+            rodIntakeR.setPosition(0);
+            rodIntakeL.setPosition(0);
+        } else {
+            rodIntakeR.setPosition(1);
+            rodIntakeL.setPosition(1);
+        }
+    }
 
+    public void frontRodRotate (String position){
+        if(position.equals("down")){
+            rodRotateL.setPower(0.75);
+            rodRotateR.setPower(0.75);
+
+            sleep(2000);
+
+            rodRotateL.setPower(0);
+            rodRotateR.setPower(0);
+        } else {
+            rodRotateL.setPower(-0.75);
+            rodRotateR.setPower(-0.75);
+
+            sleep(2000);
+
+            rodRotateL.setPower(0);
+            rodRotateR.setPower(0);
+        }
+    }
+
+    public void intakeClaw (int position){
+        //1 = open
+        if(position == 1){
+            intakeL.setPosition(0.9);
+            intakeR.setPosition(0.1);
+        } else {
+            intakeL.setPosition(1);
+            intakeR.setPosition(0);
+        }
+    }
+
+    public void frontRodClaw (int position){
+        //1 = open
+        if(position == 1){
+            frontRodL.setPosition(0);
+            frontRodR.setPosition(1);
+        } else {
+            frontRodL.setPosition(0.3);
+            frontRodR.setPosition(0.7);
+        }
+
+    }
+    //armStick
     public void hangingUp (int tickPosition) {
 
         if (opModeIsActive()) {
