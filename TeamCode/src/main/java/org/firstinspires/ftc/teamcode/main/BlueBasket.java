@@ -4,8 +4,8 @@ import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
-import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
@@ -80,9 +80,12 @@ public class BlueBasket extends LinearOpMode {
         backLeftDrive = hardwareMap.get(DcMotor.class, "backLeft");
 
         FRArm = hardwareMap.get(DcMotor.class, "FRArm");
+        FRArm.setDirection(DcMotorSimple.Direction.REVERSE);
+
         FLArm = hardwareMap.get(DcMotor.class, "FLArm");
 
         sampleArm = hardwareMap.get(DcMotor.class, "sampleArm");
+        sampleArm.setDirection(DcMotorSimple.Direction.REVERSE);
 
         hanging = hardwareMap.get(DcMotor.class, "hanging");
 

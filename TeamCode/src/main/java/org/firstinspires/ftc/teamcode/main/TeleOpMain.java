@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.main;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
@@ -30,14 +31,22 @@ public class TeleOpMain extends LinearOpMode {
 
         DcMotor sampleArm = hardwareMap.get(DcMotor.class, "sampleArm");
 
-        Servo frontClawR = hardwareMap.get(Servo.class, "frontClawR");
-        Servo frontClawL = hardwareMap.get(Servo.class, "frontClawL");
+        DcMotor hanging = hardwareMap.get(DcMotor.class, "hanging");
+
+        Servo intakeR = hardwareMap.get(Servo.class, "frontClawR");
+        Servo intakeL = hardwareMap.get(Servo.class, "frontClawL");
+
+        Servo frontRodR = hardwareMap.get(Servo.class, "frontRodR");
+        Servo frontRodL = hardwareMap.get(Servo.class, "frontRodL");
+
+        CRServo rodRotateL = hardwareMap.get(CRServo.class, "rodRotateL");
 
         FRArm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         FRArm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         FRArm.setTargetPosition(0);
         FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        FRArm.setDirection(DcMotorSimple.Direction.REVERSE);
 
         FLArm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         FLArm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -50,6 +59,9 @@ public class TeleOpMain extends LinearOpMode {
         sampleArm.setTargetPosition(0);
         sampleArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         sampleArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        sampleArm.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        hanging.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // Reverse the right side motors. This may be wrong for your setup.
         // If your robot moves backwards when commanded to go forwards,
@@ -121,9 +133,14 @@ public class TeleOpMain extends LinearOpMode {
                 sampleArm.setPower(0.5);
             }
 
+            if(!gamepad1.dpad_up && !gamepad1.dpad_down){
+                sampleArm.setPower(0);
+            }
+
             if (gamepad1.dpad_down){
                 sampleArm.setPower(-0.5);
             }
+
 
             if (gamepad1.dpad_right){
                 sampleArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -133,13 +150,35 @@ public class TeleOpMain extends LinearOpMode {
             }
 
             if(gamepad1.a){
-                frontClawL.setPosition(0);
-                frontClawR.setPosition(0);
+                intakeL.setPosition(1);
+                intakeR.setPosition(0);
+
             }
 
             if(gamepad1.b){
-                frontClawL.setPosition(1);
-                frontClawR.setPosition(1);
+                intakeL.setPosition(0.9);
+                intakeR.setPosition(0.1);
+            }
+
+            if(gamepad2.b){
+                frontRodL.setPosition(0.3);
+                frontRodR.setPosition(0.7);
+            }
+
+            if(gamepad2.a){
+                frontRodL.setPosition(0);
+                frontRodR.setPosition(1);
+            }
+
+            if(gamepad2.x){
+                rodRotateL.setPower(0.75);
+                sleep(3000);
+
+                rodRotateL.setPower(0);
+            }
+
+            if(gamepad1.atRest()){
+                rodRotateL.setPower(0);
             }
 
             if (gamepad2.dpad_up){
@@ -157,11 +196,21 @@ public class TeleOpMain extends LinearOpMode {
             if (gamepad2.dpad_right){
                 FRArm.setPower(1);
                 FLArm.setPower(1);
+
+                sleep(200);
+
+                FRArm.setPower(0);
+                FLArm.setPower(0);
             }
 
             if (gamepad2.dpad_left){
                 FRArm.setPower(-1);
                 FLArm.setPower(-1);
+
+                sleep(200);
+
+                FRArm.setPower(0);
+                FLArm.setPower(0);
             }
 
             if (gamepad2.dpad_down){
@@ -176,7 +225,48 @@ public class TeleOpMain extends LinearOpMode {
                 FLArm.setPower(1);
             }
 
+            if (gamepad2.right_bumper){
+                FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                FRArm.setTargetPosition(800);
+                FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                FRArm.setPower(1);
 
+                FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                FLArm.setTargetPosition(800);
+                FLArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                FLArm.setPower(1);
+
+                sleep(200);
+
+                hanging.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                hanging.setTargetPosition(1000);
+                hanging.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                hanging.setPower(1);
+            }
+
+
+            if(gamepad2.left_bumper){
+                hanging.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                hanging.setTargetPosition(0);
+                hanging.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                hanging.setPower(-1);
+
+                sleep(200);
+
+                FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                FRArm.setTargetPosition(0);
+                FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                FRArm.setPower(-1);
+
+                FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                FLArm.setTargetPosition(0);
+                FLArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                FLArm.setPower(-1);
+            }
+
+            if(!gamepad2.right_bumper && !gamepad2.left_bumper){
+                hanging.setPower(0);
+            }
 
         }
 

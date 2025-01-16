@@ -4,8 +4,8 @@ import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
-import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
@@ -24,6 +24,8 @@ public class RedBasket extends LinearOpMode {
     private DcMotor         FRArm = null;
     private DcMotor         FLArm = null;
     private DcMotor         sampleArm = null;
+    private DcMotor         hanging = null;
+
 
     private IMU             imu         = null;      // Control/Expansion Hub IMU
 
@@ -78,9 +80,14 @@ public class RedBasket extends LinearOpMode {
         backLeftDrive = hardwareMap.get(DcMotor.class, "backLeft");
 
         FRArm = hardwareMap.get(DcMotor.class, "FRArm");
+        FRArm.setDirection(DcMotorSimple.Direction.REVERSE);
+
         FLArm = hardwareMap.get(DcMotor.class, "FLArm");
 
         sampleArm = hardwareMap.get(DcMotor.class, "sampleArm");
+        sampleArm.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        hanging = hardwareMap.get(DcMotor.class, "hanging");
 
 
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
@@ -127,6 +134,8 @@ public class RedBasket extends LinearOpMode {
 
         sampleArm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
+        hanging.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
         // Set the encoders for closed loop speed control, and reset the heading.
         leftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         rightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -161,6 +170,24 @@ public class RedBasket extends LinearOpMode {
 
     //methods
     //armStick
+
+    public void hangingUp (int tickPosition) {
+
+        if (opModeIsActive()) {
+            hanging.setPower(1);
+        }
+
+        canMove = false;
+    }
+
+    public void hangingDown (int tickPosition) {
+
+        if (opModeIsActive()) {
+            hanging.setPower(-1);
+        }
+
+        canMove = false;
+    }
 
     public void sampleArmPosition(int tickPosition) {
 
