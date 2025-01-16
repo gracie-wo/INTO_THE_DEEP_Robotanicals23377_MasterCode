@@ -13,6 +13,10 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class TeleOpMain extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
+
+        int rotateRod = 0;
+        int rotateIntake = 0;
+
         // Declare our motors
         // Make sure your ID's match your configuration
         DcMotor frontLeft = hardwareMap.dcMotor.get("frontLeft");
@@ -40,6 +44,10 @@ public class TeleOpMain extends LinearOpMode {
         Servo frontRodL = hardwareMap.get(Servo.class, "frontRodL");
 
         CRServo rodRotateL = hardwareMap.get(CRServo.class, "rodRotateL");
+        CRServo rodRotateR = hardwareMap.get(CRServo.class, "rodRotateR");
+
+        Servo rodIntakeR = hardwareMap.get(Servo.class, "rodIntakeR");
+        Servo rodIntakeL = hardwareMap.get(Servo.class, "rodIntakeL");
 
         FRArm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         FRArm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -87,6 +95,8 @@ public class TeleOpMain extends LinearOpMode {
         if (isStopRequested()) return;
 
         while (opModeIsActive()) {
+            rodRotateL.setPower(0);
+
             double y = gamepad1.left_stick_y; // Remember, Y stick value is reversed
             double x = -gamepad1.left_stick_x;
             double rx = -gamepad1.right_stick_x;
@@ -160,6 +170,21 @@ public class TeleOpMain extends LinearOpMode {
                 intakeR.setPosition(0.1);
             }
 
+            if(gamepad1.x){
+                if(rotateIntake % 2 == 0) {
+                    //DOES NOT WORK YET!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!11
+                    rodIntakeL.setPosition(0);
+                    rodIntakeR.setPosition(0);
+                } else {
+                    rodIntakeL.setPosition(1);
+                    rodIntakeR.setPosition(1);
+                }
+
+                rotateIntake++;
+            }
+
+//gamepad2_____________________________________________________________________________
+
             if(gamepad2.b){
                 frontRodL.setPosition(0.3);
                 frontRodR.setPosition(0.7);
@@ -170,16 +195,27 @@ public class TeleOpMain extends LinearOpMode {
                 frontRodR.setPosition(1);
             }
 
+
             if(gamepad2.x){
-                rodRotateL.setPower(0.75);
-                sleep(3000);
+                if(rotateRod % 2 == 0) {
+                    rodRotateL.setPower(-0.75);
+                    rodRotateR.setPower(-0.75);
+                    sleep(1000);
 
-                rodRotateL.setPower(0);
+                    rodRotateL.setPower(0);
+                    rodRotateR.setPower(0.75);
+                } else {
+                    rodRotateL.setPower(0.75);
+                    rodRotateR.setPower(0.75);
+                    sleep(1000);
+
+                    rodRotateL.setPower(0);
+                    rodRotateR.setPower(0.75);
+                }
+
+                rotateRod++;
             }
 
-            if(gamepad1.atRest()){
-                rodRotateL.setPower(0);
-            }
 
             if (gamepad2.dpad_up){
                 FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
