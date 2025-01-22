@@ -59,16 +59,16 @@ public final class MecanumDrive {
         public RevHubOrientationOnRobot.LogoFacingDirection logoFacingDirection =
                 RevHubOrientationOnRobot.LogoFacingDirection.UP;
         public RevHubOrientationOnRobot.UsbFacingDirection usbFacingDirection =
-                RevHubOrientationOnRobot.UsbFacingDirection.LEFT;
+                RevHubOrientationOnRobot.UsbFacingDirection.RIGHT;
 
         // drive model parameters
-        public double inPerTick = 0.015;
-        public double lateralInPerTick = 0.015;
+        public double inPerTick = 0.0019833071646971;
+        public double lateralInPerTick = 0.0015113208450708243;
         public double trackWidthTicks = 1682;
 
         // feedforward parameters (in tick units)
-        public double kS =   0.970920294736978;
-        public double kV = 0.004281689815760792;
+        public double kS = 0.6853747491910602;
+        public double kV = 0.0005973738098725488;
         public double kA = 0;
 
         // path profile parameters (in inches)
@@ -137,8 +137,8 @@ public final class MecanumDrive {
             imu = lazyImu.get();
 
             // TODO: reverse encoders if needed
-            rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
-            rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
+            leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
+            leftBack.setDirection(DcMotorSimple.Direction.REVERSE);
 
             this.pose = pose;
         }
@@ -246,9 +246,11 @@ public final class MecanumDrive {
 
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
 
-        localizer = new DriveLocalizer(pose);
+
+        localizer = new TwoDeadWheelLocalizer(hardwareMap, lazyImu.get(), PARAMS.inPerTick, pose);
 
         FlightRecorder.write("MECANUM_PARAMS", PARAMS);
+
     }
 
     public void setDrivePowers(PoseVelocity2d powers) {

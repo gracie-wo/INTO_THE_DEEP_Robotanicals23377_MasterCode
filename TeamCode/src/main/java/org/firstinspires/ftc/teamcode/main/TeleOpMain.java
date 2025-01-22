@@ -103,9 +103,6 @@ public class TeleOpMain extends LinearOpMode {
             double x = -gamepad1.left_stick_x;
             double rx = gamepad1.right_stick_x;
 
-            telemetry.addData("right", FRArm.getCurrentPosition());
-            telemetry.addData("left", FLArm.getCurrentPosition());
-            telemetry.update();
 
             // This button choice was made so that it is hard to hit on accident,
             // it can be freely changed based on preference.
