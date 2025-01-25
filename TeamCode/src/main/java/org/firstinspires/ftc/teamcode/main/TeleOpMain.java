@@ -14,8 +14,6 @@ public class TeleOpMain extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
 
-        int rotateRod = 0;
-
         boolean moving = false;
 
         // Declare our motors
@@ -38,14 +36,14 @@ public class TeleOpMain extends LinearOpMode {
 
         DcMotor hanging = hardwareMap.get(DcMotor.class, "hanging");
 
-        Servo intakeR = hardwareMap.get(Servo.class, "frontClawR");
-        Servo intakeL = hardwareMap.get(Servo.class, "frontClawL");
+        Servo intakeR = hardwareMap.get(Servo.class, "intakeR");
+        Servo intakeL = hardwareMap.get(Servo.class, "intakeL");
 
-        Servo frontRodR = hardwareMap.get(Servo.class, "frontRodR");
-        Servo frontRodL = hardwareMap.get(Servo.class, "frontRodL");
+        Servo clawR = hardwareMap.get(Servo.class, "clawR");
+        Servo clawL = hardwareMap.get(Servo.class, "clawL");
 
-//        CRServo rodRotateL = hardwareMap.get(CRServo.class, "rodRotateL");
-//        CRServo rodRotateR = hardwareMap.get(CRServo.class, "rodRotateR");
+        Servo vertRodL = hardwareMap.get(Servo.class, "vertRodL");
+        Servo vertRodR = hardwareMap.get(Servo.class, "vertRodR");
 
         Servo rodIntakeR = hardwareMap.get(Servo.class, "rodIntakeR");
         Servo rodIntakeL = hardwareMap.get(Servo.class, "rodIntakeL");
@@ -76,8 +74,8 @@ public class TeleOpMain extends LinearOpMode {
         // If your robot moves backwards when commanded to go forwards,
         // reverse the left side instead.
         // See the note about this earlier on this page.
-        frontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
-        backLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+        frontRight.setDirection(DcMotorSimple.Direction.REVERSE);
+        backRight.setDirection(DcMotorSimple.Direction.REVERSE);
 
         // Retrieve the IMU from the hardware map
         IMU imu = hardwareMap.get(IMU.class, "imu");
@@ -139,7 +137,11 @@ public class TeleOpMain extends LinearOpMode {
 
             //EXTRA CONTROLS CODE DOWN HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
+            telemetry.addData("right", FRArm.getCurrentPosition());
+            telemetry.addData("left", FLArm.getCurrentPosition());
+            telemetry.update();
 
+            //go to zero position
             if (gamepad1.dpad_right){
                 moving = true;
                 sampleArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -147,62 +149,86 @@ public class TeleOpMain extends LinearOpMode {
                 sampleArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 sampleArm.setPower(-0.5);
             } else if (gamepad1.dpad_up){
+                //move out
                 moving = false;
                 sampleArm.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
                 sampleArm.setPower(0.5);
             } else if (gamepad1.dpad_down){
+                //move left
                 moving = false;
                 sampleArm.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
                 sampleArm.setPower(-0.75);
             } else if(!gamepad1.dpad_up && !gamepad1.dpad_down && !gamepad1.dpad_right && !moving){
+                //if none is moving then put to zero power
                 sampleArm.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
                 sampleArm.setPower(0);
             }
 
-
-
-
+            //horizontal claw close
             if(gamepad1.a){
                 intakeL.setPosition(1);
                 intakeR.setPosition(0);
 
             }
 
+            //horizontal claw open
             if(gamepad1.b){
-                intakeL.setPosition(0.6);
-                intakeR.setPosition(0.4);
+                intakeL.setPosition(0.8);
+                intakeR.setPosition(0.2);
             }
 
+            //horizontal claw go down
             if(gamepad1.x){
+                rodIntakeL.setPosition(0.05);
+                rodIntakeR.setPosition(0.95);
 
-                rodIntakeL.setPosition(0);
-                rodIntakeR.setPosition(1);
+                vertRodR.setPosition(0.37);
+                vertRodL.setPosition(0.63);
             }
 
+            //horizontal claw go up
             if(gamepad1.y){
-                rodIntakeL.setPosition(0.68);
-                rodIntakeR.setPosition(0.32);
-            }
+                rodIntakeL.setPosition(0.64);
+                rodIntakeR.setPosition(0.36);
 
-            if(gamepad1.right_bumper){
-                telemetry.addData("right", rodIntakeR.getPosition());
-                telemetry.addData("left", rodIntakeL.getPosition());
-                telemetry.update();
-            }
+                vertRodR.setPosition(0.37);
+                vertRodL.setPosition(0.63);
 
+                intakeL.setPosition(1);
+                intakeR.setPosition(0);
+            }
 
 //gamepad2_____________________________________________________________________________
 
+            //vert claw open
             if(gamepad2.b){
-                frontRodR.setPosition(0.3);
-                frontRodL.setPosition(0.7);
+                clawR.setPosition(0.1);
+                clawL.setPosition(0.9);
             }
 
+            //vert claw close
             if(gamepad2.a){
-                frontRodR.setPosition(0);
-                frontRodL.setPosition(1);
+                clawR.setPosition(0);
+                clawL.setPosition(1);
             }
 
+            //down to transfer
+            if(gamepad2.x){
+                vertRodR.setPosition(0);
+                vertRodL.setPosition(1);
+            }
+
+            //up to bucket
+            if(gamepad2.y){
+                vertRodR.setPosition(1);
+                vertRodL.setPosition(0);
+            }
+
+            //to speci score
+            if(gamepad2.right_bumper){
+                vertRodR.setPosition(0.37);
+                vertRodL.setPosition(0.63);
+            }
 
 //            if(gamepad2.x){
 //                if(rotateRod % 2 == 0) {
@@ -224,17 +250,18 @@ public class TeleOpMain extends LinearOpMode {
 //                rotateRod++;
 //            }
 
-
+            //vert viper slides
+            //bucket height
             if (gamepad2.dpad_up){
 
                 FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                FRArm.setTargetPosition(4500);
+                FRArm.setTargetPosition(6530);
 
                 FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                FLArm.setTargetPosition(2250);
+                FLArm.setTargetPosition(6530);
 
-                FRArm.setPower(0.85);
-                FLArm.setPower(0.45);
+                FRArm.setPower(0.5);
+                FLArm.setPower(0.5);
 
 
                 FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
@@ -245,15 +272,16 @@ public class TeleOpMain extends LinearOpMode {
 
             }
 
+            //specimen height HALFWAY
             if (gamepad2.dpad_right){
                 FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                FRArm.setTargetPosition(3250);
+                FRArm.setTargetPosition(1640);
 
                 FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                FLArm.setTargetPosition(1625);
+                FLArm.setTargetPosition(1640);
 
-                FRArm.setPower(-0.85);
-                FLArm.setPower(-0.38);
+                FRArm.setPower(-0.5);
+                FLArm.setPower(-0.5);
 
 
                 FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
@@ -262,15 +290,16 @@ public class TeleOpMain extends LinearOpMode {
                 sleep(100);
             }
 
+            //score
             if (gamepad2.dpad_left){
                 FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                FRArm.setTargetPosition(610);
+                FRArm.setTargetPosition(2690);
 
                 FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                FLArm.setTargetPosition(353);
+                FLArm.setTargetPosition(2690);
 
-                FRArm.setPower(0.85);
-                FLArm.setPower(0.45);
+                FRArm.setPower(-0.5);
+                FLArm.setPower(-0.5);
 
 
                 FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
@@ -279,66 +308,67 @@ public class TeleOpMain extends LinearOpMode {
                 sleep(100);
             }
 
+            //down to zero height
             if (gamepad2.dpad_down){
                 FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                FRArm.setTargetPosition(10);
-
-                FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                FLArm.setTargetPosition(10);
-
-
-                FRArm.setPower(-0.85);
-                FLArm.setPower(-0.38);
-
-                FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                FLArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-
-                sleep(100);
-
-            }
-
-            if (gamepad2.right_bumper){
-                FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                FRArm.setTargetPosition(800);
-                FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                FRArm.setPower(1);
-
-                FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                FLArm.setTargetPosition(800);
-                FLArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                FLArm.setPower(1);
-
-                sleep(200);
-
-                hanging.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                hanging.setTargetPosition(1000);
-                hanging.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                hanging.setPower(1);
-            }
-
-
-            if(gamepad2.left_bumper){
-                hanging.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                hanging.setTargetPosition(0);
-                hanging.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                hanging.setPower(-1);
-
-                sleep(200);
-
-                FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
                 FRArm.setTargetPosition(0);
-                FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                FRArm.setPower(-1);
 
                 FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
                 FLArm.setTargetPosition(0);
+
+
+                FRArm.setPower(-0.5);
+                FLArm.setPower(-0.5);
+
+                FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 FLArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                FLArm.setPower(-1);
+
+                sleep(100);
+
             }
 
-            if(!gamepad2.right_bumper && !gamepad2.left_bumper){
-                hanging.setPower(0);
-            }
+//            if (gamepad2.right_bumper){
+//                FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//                FRArm.setTargetPosition(800);
+//                FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+//                FRArm.setPower(1);
+//
+//                FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//                FLArm.setTargetPosition(800);
+//                FLArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+//                FLArm.setPower(1);
+//
+//                sleep(200);
+//
+//                hanging.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//                hanging.setTargetPosition(1000);
+//                hanging.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+//                hanging.setPower(1);
+//            }
+//
+//
+//            if(gamepad2.left_bumper){
+//                hanging.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//                hanging.setTargetPosition(0);
+//                hanging.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+//                hanging.setPower(-1);
+//
+//                sleep(200);
+//
+//                FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//                FRArm.setTargetPosition(0);
+//                FRArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+//                FRArm.setPower(-1);
+//
+//                FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//                FLArm.setTargetPosition(0);
+//                FLArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+//                FLArm.setPower(-1);
+//            }
+//
+//            if(!gamepad2.right_bumper && !gamepad2.left_bumper){
+//                hanging.setPower(0);
+//            }
 
         }
 
