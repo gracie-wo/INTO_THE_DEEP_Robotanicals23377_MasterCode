@@ -45,13 +45,13 @@ public class BlueSpecimen extends LinearOpMode {
             public boolean run(@NonNull TelemetryPacket packet) {
                 if (!initialized) {
                     frArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                    frArm.setTargetPosition(4500);
+                    frArm.setTargetPosition(1640);
                     frArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    frArm.setPower(0.85);
+                    frArm.setPower(0.5);
                     initialized = true;
                 }
 
-                if(frArm.getCurrentPosition() < 4500){
+                if(frArm.getCurrentPosition() < 1640){
                     return true;
                 } else {
                     return false;
@@ -120,12 +120,12 @@ public class BlueSpecimen extends LinearOpMode {
             public boolean run(@NonNull TelemetryPacket packet) {
                 if(!initialized) {
                     frArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                    frArm.setTargetPosition(3350);
+                    frArm.setTargetPosition(2690);
                     frArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    frArm.setPower(-0.85);
+                    frArm.setPower(0.5);
                     initialized = true;
                 }
-                if(frArm.getCurrentPosition() > 3350){
+                if(frArm.getCurrentPosition() < 2690){
                     packet.put("position", frArm.getCurrentPosition());
                     return true;
                 } else {
@@ -139,29 +139,6 @@ public class BlueSpecimen extends LinearOpMode {
             return new FRArmScore();
         }
 
-        public class FRArmPickUp implements Action {
-            private boolean initialized = false;
-            @Override
-            public boolean run(@NonNull TelemetryPacket packet) {
-                if(!initialized) {
-                    frArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                    frArm.setTargetPosition(610);
-                    frArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    frArm.setPower(0.85);
-                    return false;
-                }
-                if(frArm.getCurrentPosition() < 610){
-                    return true;
-                } else {
-                    frArm.setPower(0.0);
-                    return false;
-                }
-            }
-        }
-
-        public Action frArmPickUp() {
-            return new FRArmPickUp();
-        }
 
         public class FRArmPark implements Action {
 
@@ -174,34 +151,6 @@ public class BlueSpecimen extends LinearOpMode {
 
                 return false;
             }
-            public class FLArmTest{
-                private DcMotorEx flArmTest;
-
-                public FLArmTest(HardwareMap hardwareMap) {
-                    flArmTest = hardwareMap.get(DcMotorEx.class, "FLArm");
-                    flArmTest.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-                    flArmTest.setDirection(DcMotorSimple.Direction.FORWARD);
-                }
-
-                public class FLArmToBarTest implements Action {
-
-                    @Override
-                    public boolean run(@NonNull TelemetryPacket packet) {
-                        flArmTest.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                        flArmTest.setTargetPosition(3000);
-                        flArmTest.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                        flArmTest.setPower(0.45);
-
-                        return false;
-                    }
-                }
-
-                public Action flArmToBarTest() {
-                    return new FLArmToBarTest();
-                }
-
-            }
-
         }
         public Action frArmPark() {
             return new FRArmPark();
@@ -226,12 +175,12 @@ public class BlueSpecimen extends LinearOpMode {
             public boolean run(@NonNull TelemetryPacket packet) {
                 if (!initialized) {
                     flArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                    flArm.setTargetPosition(2250);
+                    flArm.setTargetPosition(1640);
                     flArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    flArm.setPower(0.45);
+                    flArm.setPower(0.5);
                     initialized = true;
                 }
-                if (flArm.getCurrentPosition() < 2250) {
+                if (flArm.getCurrentPosition() < 1640) {
                     packet.put("position", flArm.getCurrentPosition());
                     return true;
                 } else {
@@ -302,13 +251,13 @@ public class BlueSpecimen extends LinearOpMode {
             public boolean run(@NonNull TelemetryPacket packet) {
                 if (!initialized) {
                     flArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                    flArm.setTargetPosition(1675);
+                    flArm.setTargetPosition(2690);
                     flArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    flArm.setPower(-0.38);
+                    flArm.setPower(0.5);
                     initialized = true;
                 }
 
-                if (flArm.getCurrentPosition() > 1675) {
+                if (flArm.getCurrentPosition() < 2690) {
                     packet.put("position", flArm.getCurrentPosition());
                     return true;
                 } else {
@@ -320,31 +269,6 @@ public class BlueSpecimen extends LinearOpMode {
 
         public Action flArmScore() {
             return new FLArmScore();
-        }
-
-        public class FLArmPickUp implements Action {
-            private boolean initialized = false;
-
-            @Override
-            public boolean run(@NonNull TelemetryPacket packet) {
-                if (!initialized) {
-                    flArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                    flArm.setTargetPosition(353);
-                    flArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    flArm.setPower(0.45);
-                    initialized = true;
-                }
-                if (flArm.getCurrentPosition() < 353) {
-                    return true;
-                } else {
-                    flArm.setPower(0.0);
-                    return false;
-                }
-            }
-        }
-
-        public Action flArmPickUp() {
-            return new FLArmPickUp();
         }
 
         public class FLArmPark implements Action {
@@ -632,38 +556,51 @@ public class BlueSpecimen extends LinearOpMode {
 
         TrajectoryActionBuilder startToBar = drive.actionBuilder(initialPose)
                 //to bar
-//                        .turnTo(Math.PI/4)
-//                        .turnTo(Math.PI/2)
-//                        .strafeToConstantHeading(new Vector2d(10,0))
-//                        .strafeToConstantHeading(new Vector2d(10, 10))
-//                        .strafeToConstantHeading(new Vector2d(20,20));
-                .strafeToConstantHeading(new Vector2d(24,0));
-//                .strafeToConstantHeading(new Vector2d(32,10))
-//                .waitSeconds(1.0)
-//                .strafeToConstantHeading(new Vector2d(27,10))
-//                //moves to the left
-//                .strafeToConstantHeading(new Vector2d(28,-23))
-//                //moves to push the sample to human player
-//                .strafeToConstantHeading(new Vector2d(50,-23))
-//                .strafeToConstantHeading(new Vector2d(50,-40));
-//
-
+                        .strafeToConstantHeading(new Vector2d(31, 5));
+        TrajectoryActionBuilder barToHuman = startToBar.fresh()
+                //to bar
+                .strafeToConstantHeading(new Vector2d(4, -40));
 
 //
-//        Actions.runBlocking(frontRodR.rSpecimenClose());
-//        Actions.runBlocking(frontRodL.lSpecimenClose());
+        Actions.runBlocking(clawR.rSpecimenClose());
+        Actions.runBlocking(clawL.lSpecimenClose());
 
         waitForStart();
-        Action initial_action = startToBar.build();
+        Action start_to_bar_action = startToBar.build();
+        Action bar_to_human_action = barToHuman.build();
 
 
         if (isStopRequested()) return;
 
         Actions.runBlocking(
                 new SequentialAction(
-                        //tobar
-                        initial_action
-//
+                        new ParallelAction(
+                                start_to_bar_action,
+                                frArm.frArmToBar(),
+                                flArm.flArmToBar(),
+                                vertRodR.vertRodRScore(),
+                                vertRodL.vertRodLScore()
+                        ),
+
+                        new ParallelAction(
+                            frArm.frArmScore(),
+                            flArm.flArmScore()
+                        ),
+
+                        new ParallelAction(
+                                clawR.rSpecimenOpen(),
+                                clawL.lSpecimenOpen()
+                        ),
+
+                        new ParallelAction(
+                                frArm.frArmToZero(),
+                                flArm.flArmToZero(),
+                                bar_to_human_action
+                        )
+
+//                        bar_to_human_action
+
+
 
                 )
 

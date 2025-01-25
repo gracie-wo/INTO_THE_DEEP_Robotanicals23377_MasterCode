@@ -218,14 +218,8 @@ public class TeleOpMain extends LinearOpMode {
                 vertRodL.setPosition(1);
             }
 
-            //up to bucket
-            if(gamepad2.y){
-                vertRodR.setPosition(1);
-                vertRodL.setPosition(0);
-            }
-
             //to speci score
-            if(gamepad2.right_bumper){
+            if(gamepad2.y){
                 vertRodR.setPosition(0.37);
                 vertRodL.setPosition(0.63);
             }
@@ -255,10 +249,10 @@ public class TeleOpMain extends LinearOpMode {
             if (gamepad2.dpad_up){
 
                 FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                FRArm.setTargetPosition(6530);
+                FRArm.setTargetPosition(6000);
 
                 FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                FLArm.setTargetPosition(6530);
+                FLArm.setTargetPosition(6000);
 
                 FRArm.setPower(0.5);
                 FLArm.setPower(0.5);
