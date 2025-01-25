@@ -59,20 +59,20 @@ public final class MecanumDrive {
         // IMU orientation
         // TODO: fill in these values based on
         //   see https://ftc-docs.firstinspires.org/en/latest/programming_resources/imu/imu.html?highlight=imu#physical-hub-mounting
-//        public RevHubOrientationOnRobot.LogoFacingDirection logoFacingDirection =
-//                RevHubOrientationOnRobot.LogoFacingDirection.UP;
-//        public RevHubOrientationOnRobot.UsbFacingDirection usbFacingDirection =
-//                RevHubOrientationOnRobot.UsbFacingDirection.RIGHT;
+        public RevHubOrientationOnRobot.LogoFacingDirection logoFacingDirection =
+                RevHubOrientationOnRobot.LogoFacingDirection.UP;
+        public RevHubOrientationOnRobot.UsbFacingDirection usbFacingDirection =
+                RevHubOrientationOnRobot.UsbFacingDirection.RIGHT;
 
-        // drive model parameters
-        public double inPerTick = 0.0019833071646971;
-        public double lateralInPerTick = 0.0015113208450708243;
-        public double trackWidthTicks = 6126.4885837634465;
+//         drive model parameters
+        public double inPerTick = 0.0019789734075448;
+        public double lateralInPerTick = 0.0015211888288689528;
+        public double trackWidthTicks = 6122.44579801261;
 
         // feedforward parameters (in tick units)
-        public double kS = 0.6853747491910602;
-        public double kV = 0.0005973738098725488;
-        public double kA = 0;
+        public double kS = 0.733030166736476;
+        public double kV = 0.0005943533546026995;
+        public double kA = 0.0001;
 
         // path profile parameters (in inches)
         public double maxWheelVel = 50;
@@ -84,13 +84,14 @@ public final class MecanumDrive {
         public double maxAngAccel = Math.PI;
 
         // path controller gains
-        public double axialGain = 0.0;
-        public double lateralGain = 0.0;
-        public double headingGain = 0.0; // shared with turn
+        public double axialGain = 2;
+        public double lateralGain = 12;
+        public double headingGain = 5; // shared with turn
 
         public double axialVelGain = 0.0;
         public double lateralVelGain = 0.0;
         public double headingVelGain = 0.0; // shared with turn
+
     }
 
     public static Params PARAMS = new Params();
@@ -239,22 +240,22 @@ public final class MecanumDrive {
         rightFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // TODO: reverse motor directions if needed
-        rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
-        rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
+        leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
+        leftBack.setDirection(DcMotorSimple.Direction.REVERSE);
 
         // TODO: make sure your config has an IMU with this name (can be BNO or BHI)
         //   see https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/index.html
         lazyImu = new LazyImu(hardwareMap, "imu", new RevHubOrientationOnRobot(
-//                PARAMS.logoFacingDirection, PARAMS.usbFacingDirection)
-                new Orientation(
-                        AxesReference.INTRINSIC,
-                        AxesOrder.ZYX,
-                        AngleUnit.DEGREES,
-                        270,
-                        180,
-                        0,
-                        0  // acquisitionTime, not used
-                ))
+                PARAMS.logoFacingDirection, PARAMS.usbFacingDirection)
+//                new Orientation(
+//                        AxesReference.INTRINSIC,
+//                        AxesOrder.ZYX,
+//                        AngleUnit.DEGREES,
+//                        0,
+//                        0,
+//                        0,
+//                        0  // acquisitionTime, not used
+//                ))
         );
 
         voltageSensor = hardwareMap.voltageSensor.iterator().next();

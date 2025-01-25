@@ -84,7 +84,7 @@ public class TeleOpMain extends LinearOpMode {
         // Adjust the orientation parameters to match your robot
         IMU.Parameters parameters = new IMU.Parameters(new RevHubOrientationOnRobot(
                 RevHubOrientationOnRobot.LogoFacingDirection.UP,
-                RevHubOrientationOnRobot.UsbFacingDirection.BACKWARD));
+                RevHubOrientationOnRobot.UsbFacingDirection.RIGHT));
         // Without this, the REV Hub's orientation is assumed to be logo up / USB forward
         imu.initialize(parameters);
 
@@ -170,17 +170,24 @@ public class TeleOpMain extends LinearOpMode {
 
             if(gamepad1.b){
                 intakeL.setPosition(0.6);
-                intakeR.setPosition(0.2);
+                intakeR.setPosition(0.4);
             }
 
             if(gamepad1.x){
-                rodIntakeL.setPosition(0.25);
-                rodIntakeR.setPosition(0.75);
+
+                rodIntakeL.setPosition(0);
+                rodIntakeR.setPosition(1);
             }
 
             if(gamepad1.y){
-                rodIntakeL.setPosition(0.9);
-                rodIntakeR.setPosition(0.1);
+                rodIntakeL.setPosition(0.68);
+                rodIntakeR.setPosition(0.32);
+            }
+
+            if(gamepad1.right_bumper){
+                telemetry.addData("right", rodIntakeR.getPosition());
+                telemetry.addData("left", rodIntakeL.getPosition());
+                telemetry.update();
             }
 
 

@@ -719,9 +719,21 @@ public class BlueBasket extends LinearOpMode {
 
         TrajectoryActionBuilder startToBar = drive.actionBuilder(initialPose)
                 //to bar
-                .strafeToConstantHeading(new Vector2d(30,20))
-                .strafeToConstantHeading(new Vector2d(27,20))
-                .strafeToConstantHeading(new Vector2d(27,50));
+//                        .turnTo(Math.PI/4)
+//                        .turnTo(Math.PI/2)
+//                        .strafeToConstantHeading(new Vector2d(10,0))
+//                        .strafeToConstantHeading(new Vector2d(10, 10))
+//                        .strafeToConstantHeading(new Vector2d(20,20));
+        .strafeToConstantHeading(new Vector2d(24,0));
+//                .strafeToConstantHeading(new Vector2d(32,10))
+//                .waitSeconds(1.0)
+//                .strafeToConstantHeading(new Vector2d(27,10))
+//                //moves to the left
+//                .strafeToConstantHeading(new Vector2d(28,-23))
+//                //moves to push the sample to human player
+//                .strafeToConstantHeading(new Vector2d(50,-23))
+//                .strafeToConstantHeading(new Vector2d(50,-40));
+//
 
 
 //
