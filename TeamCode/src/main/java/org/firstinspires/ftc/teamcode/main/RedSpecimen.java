@@ -27,7 +27,7 @@ import org.firstinspires.ftc.teamcode.MecanumDrive;
 import com.acmerobotics.roadrunner.ParallelAction;
 
 @Config
-@Autonomous(name = "RED_SPECIMEN", group = "Autonomous")
+@Autonomous(name = "SPECIMEN", group = "Autonomous")
 public class RedSpecimen extends LinearOpMode {
 
     public class FRArm{
@@ -120,12 +120,12 @@ public class RedSpecimen extends LinearOpMode {
             public boolean run(@NonNull TelemetryPacket packet) {
                 if(!initialized) {
                     frArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                    frArm.setTargetPosition(2690);
+                    frArm.setTargetPosition(2550);
                     frArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                     frArm.setPower(0.5);
                     initialized = true;
                 }
-                if(frArm.getCurrentPosition() < 2690){
+                if(frArm.getCurrentPosition() < 2550){
                     packet.put("position", frArm.getCurrentPosition());
                     return true;
                 } else {
@@ -251,13 +251,13 @@ public class RedSpecimen extends LinearOpMode {
             public boolean run(@NonNull TelemetryPacket packet) {
                 if (!initialized) {
                     flArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                    flArm.setTargetPosition(2690);
+                    flArm.setTargetPosition(2550);
                     flArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                     flArm.setPower(0.5);
                     initialized = true;
                 }
 
-                if (flArm.getCurrentPosition() < 2690) {
+                if (flArm.getCurrentPosition() < 2550) {
                     packet.put("position", flArm.getCurrentPosition());
                     return true;
                 } else {
@@ -423,7 +423,7 @@ public class RedSpecimen extends LinearOpMode {
         public class VertRodRTransfer implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                vertRodR.setPosition(0);
+                vertRodR.setPosition(0.2);
                 return false;
             }
         }
@@ -431,7 +431,7 @@ public class RedSpecimen extends LinearOpMode {
         public class VertRodRScore implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                vertRodR.setPosition(0.37);
+                vertRodR.setPosition(0.5);
                 return false;
             }
         }
@@ -450,7 +450,7 @@ public class RedSpecimen extends LinearOpMode {
         public class VertRodLTransfer implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                vertRodL.setPosition(1);
+                vertRodL.setPosition(0.8);
                 return false;
             }
         }
@@ -461,7 +461,7 @@ public class RedSpecimen extends LinearOpMode {
         public class VertRodLScore implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                vertRodL.setPosition(0.63);
+                vertRodL.setPosition(0.5);
                 return false;
             }
         }
@@ -491,7 +491,7 @@ public class RedSpecimen extends LinearOpMode {
         public class RIntakeUp implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                rodIntakeR.setPosition(0.36);
+                rodIntakeR.setPosition(0.4);
                 return false;
             }
         }
@@ -521,7 +521,7 @@ public class RedSpecimen extends LinearOpMode {
         public class LIntakeUp implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                rodIntakeL.setPosition(0.64);
+                rodIntakeL.setPosition(0.6);
                 return false;
             }
         }
@@ -557,18 +557,77 @@ public class RedSpecimen extends LinearOpMode {
         TrajectoryActionBuilder startToBar = drive.actionBuilder(initialPose)
                 //to bar
                 .strafeToConstantHeading(new Vector2d(31, 5));
-        TrajectoryActionBuilder barToHuman = startToBar.fresh()
+
+        TrajectoryActionBuilder score1 = startToBar.fresh()
                 //to bar
-                .strafeToConstantHeading(new Vector2d(4, -40));
+                .strafeToConstantHeading(new Vector2d(32, 5));
+
+        TrajectoryActionBuilder barToHuman = score1.fresh()
+                //to bar
+                .strafeToConstantHeading(new Vector2d(25, 5))
+                .turnTo(Math.PI)
+                .strafeToConstantHeading(new Vector2d(12, -39));
+
+        TrajectoryActionBuilder scoreSpeci2 = barToHuman.fresh()
+                //to bar
+                .turnTo(0)
+                .strafeToConstantHeading(new Vector2d(32.5, 3));
+
+        TrajectoryActionBuilder score2 = scoreSpeci2.fresh()
+                //to bar
+                .strafeToConstantHeading(new Vector2d(33.5, 3));
+        TrajectoryActionBuilder parked = score2.fresh()
+                //to bar
+                .strafeToConstantHeading(new Vector2d(5, -39));
+
+
+
+//        TrajectoryActionBuilder pushSample1ToHuman = startToBar.fresh()
+//                //to bar
+//                .strafeToLinearHeading(new Vector2d(25, -15), -Math.PI)
+//                .strafeToConstantHeading(new Vector2d(55, -15))
+//                .strafeToConstantHeading(new Vector2d(55, -20))
+//                .strafeToConstantHeading(new Vector2d(4, -20))
+//                .strafeToConstantHeading(new Vector2d(4, -40));
+//
+//        TrajectoryActionBuilder pushSample2ToHuman = scoreSpeci2.fresh()
+//                //to bar
+//                .strafeToLinearHeading(new Vector2d(25, -18), -Math.PI)
+//                .strafeToConstantHeading(new Vector2d(55, -18))
+//                .strafeToConstantHeading(new Vector2d(55, -23))
+//                .strafeToConstantHeading(new Vector2d(4, -23))
+//                .strafeToConstantHeading(new Vector2d(4, -40));
+//
+//        TrajectoryActionBuilder scoreSpeci3 = barToHuman.fresh()
+//                //to bar
+//                .strafeToLinearHeading(new Vector2d(31, 3), 0);
+//
+//        TrajectoryActionBuilder scoreSpeci4 = barToHuman.fresh()
+//                //to bar
+//                .strafeToLinearHeading(new Vector2d(31, 2), 0);
+
+
 
 //
         Actions.runBlocking(clawR.rSpecimenClose());
         Actions.runBlocking(clawL.lSpecimenClose());
+        Actions.runBlocking(vertRodL.vertRodLTransfer());
+        Actions.runBlocking(vertRodR.vertRodRTransfer());
+
+//TO CHECK: IF INTAKER AND INTAKEL CAN GO UP AND DOWN WHILE OPEN
+        //maybe have intakeR and intake Lopen????
 
         waitForStart();
         Action start_to_bar_action = startToBar.build();
         Action bar_to_human_action = barToHuman.build();
-
+//        Action push_sample_1_to_human_action = pushSample1ToHuman.build();
+        Action score_speci_2_action = scoreSpeci2.build();
+//        Action push_sample_2_to_human_action = pushSample2ToHuman.build();
+//        Action score_speci_3_action = scoreSpeci3.build();
+//        Action score_speci_4_action = scoreSpeci4.build();
+        Action parked_action = parked.build();
+        Action score1_action = score1.build();
+        Action score2_action = score2.build();
 
         if (isStopRequested()) return;
 
@@ -587,20 +646,216 @@ public class RedSpecimen extends LinearOpMode {
                                 flArm.flArmScore()
                         ),
 
+                        score1_action,
+
                         new ParallelAction(
                                 clawR.rSpecimenOpen(),
                                 clawL.lSpecimenOpen()
                         ),
 
+//COMMENT INOISMDAFOIPASDFPIMDFID
+
+//                        //scored speci 1
+//
+//                        new ParallelAction(
+//                                frArm.frArmToZero(),
+//                                flArm.flArmToZero(),
+//                                //adjust values to line up with speci
+//                                push_sample_1_to_human_action
+//                        ),
+//
+//                        //ALLLLLL THEOOOOOO
+//
+//                        new ParallelAction(
+//                                rodIntakeR.rIntakeDown(),
+//                                rodIntakeL.lIntakeDown(),
+//                                //maybe add sleep action!!
+//                                intakeR.rIntakeOpen(),
+//                                intakeL.lIntakeOpen()
+//                        ),
+//
+//                        new ParallelAction(
+//                                intakeR.rIntakeClose(),
+//                                intakeL.lIntakeClose(),
+//                                //maybe add sleep action
+//                                rodIntakeL.lIntakeUp(),
+//                                rodIntakeR.rIntakeUp()
+//                        ),
+//
+//                        new ParallelAction(
+//                                vertRodR.vertRodRTransfer(),
+//                                vertRodL.vertRodLTransfer()
+//                        ),
+//
+//                        new ParallelAction(
+//                                clawR.rSpecimenClose(),
+//                                clawL.lSpecimenClose()
+//                        ),
+//
+//                        new ParallelAction(
+//                                intakeR.rIntakeOpen(),
+//                                intakeL.lIntakeOpen()
+//                        ),
+//
+//                        new ParallelAction(
+//                                vertRodR.vertRodRScore(),
+//                                vertRodL.vertRodLScore(),
+//                                score_speci_2_action,
+//                                frArm.frArmToBar(),
+//                                flArm.flArmToBar()
+//                        ),
+//
+//                        new ParallelAction(
+//                                frArm.frArmScore(),
+//                                flArm.flArmScore()
+//                        ),
+//
+//                        new ParallelAction(
+//                                clawR.rSpecimenOpen(),
+//                                clawL.lSpecimenOpen()
+//                        ),
+//
+//                        //scored speci 2
+//                        //going back to human
+//
+//                        new ParallelAction(
+//                                frArm.frArmToZero(),
+//                                flArm.flArmToZero(),
+//                                //adjust values to line up with speci
+//                                push_sample_2_to_human_action
+//                        ),
+//
+//                        new ParallelAction(
+//                                rodIntakeR.rIntakeDown(),
+//                                rodIntakeL.lIntakeDown(),
+//                                //maybe add sleep action!!
+//                                intakeR.rIntakeOpen(),
+//                                intakeL.lIntakeOpen()
+//                        ),
+//
+//                        new ParallelAction(
+//                                intakeR.rIntakeClose(),
+//                                intakeL.lIntakeClose(),
+//                                //maybe add sleep action
+//                                rodIntakeL.lIntakeUp(),
+//                                rodIntakeR.rIntakeUp()
+//                        ),
+//
+//                        new ParallelAction(
+//                                vertRodR.vertRodRTransfer(),
+//                                vertRodL.vertRodLTransfer()
+//                        ),
+//
+//                        new ParallelAction(
+//                                clawR.rSpecimenClose(),
+//                                clawL.lSpecimenClose()
+//                        ),
+//
+//                        new ParallelAction(
+//                                intakeR.rIntakeOpen(),
+//                                intakeL.lIntakeOpen()
+//                        ),
+//
+//                        new ParallelAction(
+//                                vertRodR.vertRodRScore(),
+//                                vertRodL.vertRodLScore(),
+//                                score_speci_3_action,
+//                                frArm.frArmToBar(),
+//                                flArm.flArmToBar()
+//                        ),
+//
+//                        new ParallelAction(
+//                                frArm.frArmScore(),
+//                                flArm.flArmScore()
+//                        ),
+//
+//                        new ParallelAction(
+//                                clawR.rSpecimenOpen(),
+//                                clawL.lSpecimenOpen()
+//                        ),
+
+
+//IUUHFDIUHfiohciunciuNWCIUNEFNAEWGPINU8MFMIMDSOIVMDFOVNZSDDIOVL,OSNsMEFOINsoFMSoiFJlifjewnoi
+                        //scored speci 3
+//
+
                         new ParallelAction(
                                 frArm.frArmToZero(),
                                 flArm.flArmToZero(),
+                                //adjust values to line up with speci
                                 bar_to_human_action
+                        ),
+
+                        new ParallelAction(
+                                rodIntakeR.rIntakeDown(),
+                                rodIntakeL.lIntakeDown(),
+                                intakeR.rIntakeOpen(),
+                                intakeL.lIntakeOpen(),
+                                new SleepAction(1.5)
+                        ),
+
+                        new ParallelAction(
+                                intakeR.rIntakeClose(),
+                                intakeL.lIntakeClose(),
+                                new SleepAction(0.5)
+                        ),
+
+                        new ParallelAction(
+                                rodIntakeL.lIntakeUp(),
+                                rodIntakeR.rIntakeUp(),
+                                new SleepAction(1)
+                        ),
+
+                        new ParallelAction(
+                                vertRodR.vertRodRTransfer(),
+                                vertRodL.vertRodLTransfer(),
+                                new SleepAction(1)
+                        ),
+//
+                        new ParallelAction(
+                                clawR.rSpecimenClose(),
+                                clawL.lSpecimenClose(),
+                                new SleepAction(0.75)
+                        ),
+//
+                        new ParallelAction(
+                                intakeR.rIntakeOpen(),
+                                intakeL.lIntakeOpen(),
+                                new SleepAction(0.5)
+                        ),
+
+//
+                        new ParallelAction(
+                                vertRodR.vertRodRScore(),
+                                vertRodL.vertRodLScore(),
+                                //CHANGE NUM BASED ON WHAT SPECI IT IS
+                                score_speci_2_action,
+
+                                frArm.frArmToBar(),
+                                flArm.flArmToBar()
+                        ),
+
+                        new ParallelAction(
+                                frArm.frArmScore(),
+                                flArm.flArmScore()
+                        ),
+
+                        score2_action,
+
+                        new ParallelAction(
+                                clawR.rSpecimenOpen(),
+                                clawL.lSpecimenOpen()
+                        ),
+                        //scored speci 4
+
+                        new ParallelAction(
+                                frArm.frArmToZero(),
+                                flArm.flArmToZero(),
+                                //adjust values to line up with speci
+                                parked_action
                         )
-
-//                        bar_to_human_action
-
-
+//
+//                        //parked
 
                 )
 

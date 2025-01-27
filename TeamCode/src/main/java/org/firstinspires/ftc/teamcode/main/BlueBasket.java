@@ -27,7 +27,7 @@ import org.firstinspires.ftc.teamcode.MecanumDrive;
 import com.acmerobotics.roadrunner.ParallelAction;
 
 @Config
-@Autonomous(name = "BLUE_BASKET", group = "Autonomous")
+@Autonomous(name = "BASKET", group = "Autonomous")
 public class BlueBasket extends LinearOpMode {
 
     public class FRArm{
@@ -423,7 +423,7 @@ public class BlueBasket extends LinearOpMode {
         public class VertRodRTransfer implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                vertRodR.setPosition(0);
+                vertRodR.setPosition(0.2);
                 return false;
             }
         }
@@ -431,7 +431,7 @@ public class BlueBasket extends LinearOpMode {
         public class VertRodRScore implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                vertRodR.setPosition(0.37);
+                vertRodR.setPosition(0.5);
                 return false;
             }
         }
@@ -450,7 +450,7 @@ public class BlueBasket extends LinearOpMode {
         public class VertRodLTransfer implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                vertRodL.setPosition(1);
+                vertRodL.setPosition(0.8);
                 return false;
             }
         }
@@ -461,7 +461,7 @@ public class BlueBasket extends LinearOpMode {
         public class VertRodLScore implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                vertRodL.setPosition(0.63);
+                vertRodL.setPosition(0.5);
                 return false;
             }
         }
@@ -491,7 +491,7 @@ public class BlueBasket extends LinearOpMode {
         public class RIntakeUp implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                rodIntakeR.setPosition(0.36);
+                rodIntakeR.setPosition(0.4);
                 return false;
             }
         }
@@ -521,7 +521,7 @@ public class BlueBasket extends LinearOpMode {
         public class LIntakeUp implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                rodIntakeL.setPosition(0.64);
+                rodIntakeL.setPosition(0.6);
                 return false;
             }
         }
@@ -554,20 +554,36 @@ public class BlueBasket extends LinearOpMode {
         RodIntakeR rodIntakeR = new RodIntakeR(hardwareMap);
         RodIntakeL rodIntakeL = new RodIntakeL(hardwareMap);
 
-        TrajectoryActionBuilder startToBasket = drive.actionBuilder(initialPose)
+        TrajectoryActionBuilder toBasket = drive.actionBuilder(initialPose)
                 //to bar
                 .strafeToLinearHeading(new Vector2d(26, -6), Math.PI/4);
-        TrajectoryActionBuilder barToHuman = startToBasket.fresh()
+        TrajectoryActionBuilder ihatelife = toBasket.fresh()
                 //to bar
-                .strafeToConstantHeading(new Vector2d(4, -40));
+                .strafeToLinearHeading(new Vector2d(28, -4), Math.PI/4);
+        TrajectoryActionBuilder ihatelife2 = ihatelife.fresh()
+                //to bar
+                .strafeToLinearHeading(new Vector2d(26, -6), Math.PI/4);
 
-//
+        TrajectoryActionBuilder pickupSample1 = toBasket.fresh()
+                .strafeToLinearHeading(new Vector2d(20, -20), -Math.PI/2);
+        TrajectoryActionBuilder pickupSample2 = toBasket.fresh()
+                .strafeToLinearHeading(new Vector2d(28, -20), -Math.PI/2);
+        TrajectoryActionBuilder park = toBasket.fresh()
+                .strafeToLinearHeading(new Vector2d(2, -30), -Math.PI);
+
+
         Actions.runBlocking(clawR.rSpecimenClose());
         Actions.runBlocking(clawL.lSpecimenClose());
+        Actions.runBlocking(vertRodR.vertRodRTransfer());
+        Actions.runBlocking(vertRodL.vertRodLTransfer());
 
         waitForStart();
-        Action start_to_basket_action = startToBasket.build();
-        Action bar_to_human_action = barToHuman.build();
+        Action to_basket_action = toBasket.build();
+        Action pickup_sample_1_action = pickupSample1.build();
+        Action pickup_sample_2_action = pickupSample2.build();
+        Action park_action = park.build();
+        Action i_hate_life_action = ihatelife.build();
+        Action i_hate_life_2_action = ihatelife2.build();
 
 
         if (isStopRequested()) return;
@@ -575,17 +591,132 @@ public class BlueBasket extends LinearOpMode {
         Actions.runBlocking(
                 new SequentialAction(
                         new ParallelAction(
-                                start_to_basket_action,
+                                to_basket_action,
                                 frArm.frArmToBucket(),
                                 flArm.flArmToBucket(),
                                 vertRodR.vertRodRScore(),
                                 vertRodL.vertRodLScore()
                         ),
 
+                        i_hate_life_action,
+
                         new ParallelAction(
                                 clawR.rSpecimenOpen(),
                                 clawL.lSpecimenOpen()
+                        ),
+
+                        i_hate_life_2_action,
+
+                        new ParallelAction(
+                                frArm.frArmToZero(),
+                                flArm.flArmToZero()
                         )
+                        //scored 1 in bucket
+
+////ALLLLL THEOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+//
+//                        new ParallelAction(
+//                                frArm.frArmToZero(),
+//                                flArm.flArmToZero(),
+//                                pickup_sample_1_action
+//                        ),
+//
+//                        new ParallelAction(
+//                                rodIntakeR.rIntakeDown(),
+//                                rodIntakeL.lIntakeDown(),
+//                                //maybe add sleep action!!
+//                                intakeR.rIntakeOpen(),
+//                                intakeL.lIntakeOpen()
+//                        ),
+//
+//                        new ParallelAction(
+//                                intakeR.rIntakeClose(),
+//                                intakeL.lIntakeClose(),
+//                                //maybe add sleep action
+//                                rodIntakeL.lIntakeUp(),
+//                                rodIntakeR.rIntakeUp()
+//                        ),
+//
+//                        new ParallelAction(
+//                                vertRodR.vertRodRTransfer(),
+//                                vertRodL.vertRodLTransfer()
+//                        ),
+//
+//                        new ParallelAction(
+//                                clawR.rSpecimenClose(),
+//                                clawL.lSpecimenClose()
+//                        ),
+//
+//                        new ParallelAction(
+//                                intakeR.rIntakeOpen(),
+//                                intakeL.lIntakeOpen()
+//                        ),
+//
+//                        new ParallelAction(
+//                                to_basket_action,
+//                                frArm.frArmToBucket(),
+//                                flArm.flArmToBucket(),
+//                                vertRodR.vertRodRScore(),
+//                                vertRodL.vertRodLScore()
+//                        ),
+//
+//                        //scored 2 in bucket
+//
+//                        new ParallelAction(
+//                                frArm.frArmToZero(),
+//                                flArm.flArmToZero(),
+//                                pickup_sample_2_action
+//                        ),
+//
+//                        new ParallelAction(
+//                                rodIntakeR.rIntakeDown(),
+//                                rodIntakeL.lIntakeDown(),
+//                                //maybe add sleep action!!
+//                                intakeR.rIntakeOpen(),
+//                                intakeL.lIntakeOpen()
+//                        ),
+//
+//                        new ParallelAction(
+//                                intakeR.rIntakeClose(),
+//                                intakeL.lIntakeClose(),
+//                                //maybe add sleep action
+//                                rodIntakeL.lIntakeUp(),
+//                                rodIntakeR.rIntakeUp()
+//                        ),
+//
+//                        new ParallelAction(
+//                                vertRodR.vertRodRTransfer(),
+//                                vertRodL.vertRodLTransfer()
+//                        ),
+//
+//                        new ParallelAction(
+//                                clawR.rSpecimenClose(),
+//                                clawL.lSpecimenClose()
+//                        ),
+//
+//                        new ParallelAction(
+//                                intakeR.rIntakeOpen(),
+//                                intakeL.lIntakeOpen()
+//                        ),
+//
+//                        new ParallelAction(
+//                                to_basket_action,
+//                                frArm.frArmToBucket(),
+//                                flArm.flArmToBucket(),
+//                                vertRodR.vertRodRScore(),
+//                                vertRodL.vertRodLScore()
+//                        ),
+//
+//                        //scored 3 in basket
+//
+//                        new ParallelAction(
+//                                frArm.frArmToZero(),
+//                                flArm.flArmToZero(),
+//                                park_action
+//                        )
+//
+//                        //parked
+
 
 
                 )

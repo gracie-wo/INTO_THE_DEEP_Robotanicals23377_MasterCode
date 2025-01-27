@@ -99,7 +99,7 @@ public class TeleOpMain extends LinearOpMode {
 
             double y = gamepad1.left_stick_y; // Remember, Y stick value is reversed
             double x = -gamepad1.left_stick_x;
-            double rx = gamepad1.right_stick_x;
+            double rx = -gamepad1.right_stick_x;
 
 
             // This button choice was made so that it is hard to hit on accident,
@@ -182,28 +182,37 @@ public class TeleOpMain extends LinearOpMode {
                 rodIntakeL.setPosition(0.05);
                 rodIntakeR.setPosition(0.95);
 
-                vertRodR.setPosition(0.37);
-                vertRodL.setPosition(0.63);
+//                vertRodR.setPosition(0.5);
+//                vertRodL.setPosition(0.5);
             }
 
             //horizontal claw go up
             if(gamepad1.y){
-                rodIntakeL.setPosition(0.64);
-                rodIntakeR.setPosition(0.36);
+                rodIntakeL.setPosition(0.6);
+                rodIntakeR.setPosition(0.4);
+
+//                vertRodR.setPosition(0.5);
+//                vertRodL.setPosition(0.5);
+//
+//                intakeL.setPosition(1);
+//                intakeR.setPosition(0);
+            }
+
+            //claw for viper slide out
+            if(gamepad1.right_bumper){
+                rodIntakeL.setPosition(0.1);
+                rodIntakeR.setPosition(0.9);
 
                 vertRodR.setPosition(0.37);
                 vertRodL.setPosition(0.63);
-
-                intakeL.setPosition(1);
-                intakeR.setPosition(0);
             }
 
 //gamepad2_____________________________________________________________________________
 
             //vert claw open
             if(gamepad2.b){
-                clawR.setPosition(0.1);
-                clawL.setPosition(0.9);
+                clawR.setPosition(0.15);
+                clawL.setPosition(0.85);
             }
 
             //vert claw close
@@ -214,14 +223,14 @@ public class TeleOpMain extends LinearOpMode {
 
             //down to transfer
             if(gamepad2.x){
-                vertRodR.setPosition(0);
-                vertRodL.setPosition(1);
+                vertRodR.setPosition(0.2);
+                vertRodL.setPosition(0.8);
             }
 
             //to speci score
             if(gamepad2.y){
-                vertRodR.setPosition(0.37);
-                vertRodL.setPosition(0.63);
+                vertRodR.setPosition(0.5);
+                vertRodL.setPosition(0.5);
             }
 
 //            if(gamepad2.x){
@@ -287,10 +296,10 @@ public class TeleOpMain extends LinearOpMode {
             //score
             if (gamepad2.dpad_left){
                 FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                FRArm.setTargetPosition(2690);
+                FRArm.setTargetPosition(2600);
 
                 FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                FLArm.setTargetPosition(2690);
+                FLArm.setTargetPosition(2600);
 
                 FRArm.setPower(-0.5);
                 FLArm.setPower(-0.5);
