@@ -582,11 +582,11 @@ public class RedSpecimen extends LinearOpMode {
 
 
 
-//        TrajectoryActionBuilder pushSample1ToHuman = startToBar.fresh()
-//                //to bar
-//                .strafeToLinearHeading(new Vector2d(25, -15), -Math.PI)
-//                .strafeToConstantHeading(new Vector2d(55, -15))
-//                .strafeToConstantHeading(new Vector2d(55, -20))
+        TrajectoryActionBuilder pushSample1ToHuman = startToBar.fresh()
+                //to bar
+                .strafeToLinearHeading(new Vector2d(25, -15), -Math.PI)
+                .strafeToConstantHeading(new Vector2d(55, -15))
+                .strafeToConstantHeading(new Vector2d(55, -20));
 //                .strafeToConstantHeading(new Vector2d(4, -20))
 //                .strafeToConstantHeading(new Vector2d(4, -40));
 //
@@ -628,6 +628,7 @@ public class RedSpecimen extends LinearOpMode {
         Action parked_action = parked.build();
         Action score1_action = score1.build();
         Action score2_action = score2.build();
+        Action pushSample1ToHuman_action = pushSample1ToHuman.build();
 
         if (isStopRequested()) return;
 
@@ -852,7 +853,8 @@ public class RedSpecimen extends LinearOpMode {
                                 frArm.frArmToZero(),
                                 flArm.flArmToZero(),
                                 //adjust values to line up with speci
-                                parked_action
+                                //parked_action
+                                pushSample1ToHuman_action
                         )
 //
 //                        //parked
