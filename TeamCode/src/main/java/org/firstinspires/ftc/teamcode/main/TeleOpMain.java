@@ -184,7 +184,7 @@ public class TeleOpMain extends LinearOpMode {
 
             //horizontal claw go up
             if(gamepad1.y){
-                rodIntakeL.setPosition(0.78);
+                rodIntakeL.setPosition(0.68);
                 rodIntakeR.setPosition(0.32);
             }
 

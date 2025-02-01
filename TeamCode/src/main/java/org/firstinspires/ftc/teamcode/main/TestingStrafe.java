@@ -2,33 +2,30 @@ package org.firstinspires.ftc.teamcode.main;
 
 import androidx.annotation.NonNull;
 
-// RR-specific imports
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Action;
+import com.acmerobotics.roadrunner.ParallelAction;
 import com.acmerobotics.roadrunner.Pose2d;
+import com.acmerobotics.roadrunner.Rotation2d;
 import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.SleepAction;
 import com.acmerobotics.roadrunner.TrajectoryActionBuilder;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
-
-// Non-RR imports
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
+
 import org.firstinspires.ftc.teamcode.MecanumDrive;
 
-import com.acmerobotics.roadrunner.ParallelAction;
-
 @Config
-@Autonomous(name = "BASKET", group = "Autonomous")
-public class BlueBasket extends LinearOpMode {
+@Autonomous(name = "TestingStrafe", group = "Autonomous")
+public class TestingStrafe extends LinearOpMode {
 
     public class FRArm{
         private DcMotorEx frArm;
@@ -47,7 +44,7 @@ public class BlueBasket extends LinearOpMode {
                     frArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
                     frArm.setTargetPosition(1640);
                     frArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    frArm.setPower(0.5);
+                    frArm.setPower(0.75);
                     initialized = true;
                 }
 
@@ -70,12 +67,12 @@ public class BlueBasket extends LinearOpMode {
             public boolean run(@NonNull TelemetryPacket packet) {
                 if(!initialized) {
                     frArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                    frArm.setTargetPosition(6000);
+                    frArm.setTargetPosition(6530);
                     frArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    frArm.setPower(0.5);
+                    frArm.setPower(0.75);
                     initialized = true;
                 }
-                if(frArm.getCurrentPosition() < 6000){
+                if(frArm.getCurrentPosition() < 6530){
                     packet.put("position", frArm.getCurrentPosition());
                     return true;
                 } else {
@@ -97,7 +94,7 @@ public class BlueBasket extends LinearOpMode {
                     frArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
                     frArm.setTargetPosition(0);
                     frArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    frArm.setPower(-0.5);
+                    frArm.setPower(-0.75);
                     initialized = true;
                 }
                 if(frArm.getCurrentPosition() > 0){
@@ -120,12 +117,12 @@ public class BlueBasket extends LinearOpMode {
             public boolean run(@NonNull TelemetryPacket packet) {
                 if(!initialized) {
                     frArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                    frArm.setTargetPosition(2690);
+                    frArm.setTargetPosition(2650);
                     frArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    frArm.setPower(0.5);
+                    frArm.setPower(0.75);
                     initialized = true;
                 }
-                if(frArm.getCurrentPosition() < 2690){
+                if(frArm.getCurrentPosition() < 2650){
                     packet.put("position", frArm.getCurrentPosition());
                     return true;
                 } else {
@@ -140,21 +137,21 @@ public class BlueBasket extends LinearOpMode {
         }
 
 
-        public class FRArmPark implements Action {
-
-            @Override
-            public boolean run(@NonNull TelemetryPacket packet) {
-                frArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                frArm.setTargetPosition(450);
-                frArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                frArm.setPower(0.85);
-
-                return false;
-            }
-        }
-        public Action frArmPark() {
-            return new FRArmPark();
-        }
+//        public class FRArmPark implements Action {
+//
+//            @Override
+//            public boolean run(@NonNull TelemetryPacket packet) {
+//                frArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//                frArm.setTargetPosition(450);
+//                frArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+//                frArm.setPower(0.85);
+//
+//                return false;
+//            }
+//        }
+//        public Action frArmPark() {
+//            return new FRArmPark();
+//        }
 
     }
 
@@ -177,7 +174,7 @@ public class BlueBasket extends LinearOpMode {
                     flArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
                     flArm.setTargetPosition(1640);
                     flArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    flArm.setPower(0.5);
+                    flArm.setPower(0.75);
                     initialized = true;
                 }
                 if (flArm.getCurrentPosition() < 1640) {
@@ -199,13 +196,13 @@ public class BlueBasket extends LinearOpMode {
             public boolean run(@NonNull TelemetryPacket packet) {
                 if (!initialized) {
                     flArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                    flArm.setTargetPosition(6000);
+                    flArm.setTargetPosition(6530);
                     flArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    flArm.setPower(0.5);
+                    flArm.setPower(0.75);
                     initialized = true;
                 }
 
-                if (flArm.getCurrentPosition() < 6000) {
+                if (flArm.getCurrentPosition() < 6530) {
                     return true;
                 } else {
                     flArm.setPower(0.0);
@@ -227,7 +224,7 @@ public class BlueBasket extends LinearOpMode {
                     flArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
                     flArm.setTargetPosition(0);
                     flArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    flArm.setPower(-0.5);
+                    flArm.setPower(-0.75);
                     initialized = true;
                 }
                 if (flArm.getCurrentPosition() > 0) {
@@ -251,13 +248,13 @@ public class BlueBasket extends LinearOpMode {
             public boolean run(@NonNull TelemetryPacket packet) {
                 if (!initialized) {
                     flArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                    flArm.setTargetPosition(2690);
+                    flArm.setTargetPosition(2650);
                     flArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    flArm.setPower(0.5);
+                    flArm.setPower(0.75);
                     initialized = true;
                 }
 
-                if (flArm.getCurrentPosition() < 2690) {
+                if (flArm.getCurrentPosition() < 2650) {
                     packet.put("position", flArm.getCurrentPosition());
                     return true;
                 } else {
@@ -271,22 +268,22 @@ public class BlueBasket extends LinearOpMode {
             return new FLArmScore();
         }
 
-        public class FLArmPark implements Action {
-
-            @Override
-            public boolean run(@NonNull TelemetryPacket packet) {
-                flArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                flArm.setTargetPosition(450);
-                flArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                flArm.setPower(0.45);
-
-                return false;
-            }
-        }
-
-        public Action flArmPark() {
-            return new FLArmPark();
-        }
+//        public class FLArmPark implements Action {
+//
+//            @Override
+//            public boolean run(@NonNull TelemetryPacket packet) {
+//                flArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//                flArm.setTargetPosition(450);
+//                flArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+//                flArm.setPower(0.45);
+//
+//                return false;
+//            }
+//        }
+//
+//        public Action flArmPark() {
+//            return new FLArmPark();
+//        }
 
     }
     public class IntakeR {
@@ -423,7 +420,7 @@ public class BlueBasket extends LinearOpMode {
         public class VertRodRTransfer implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                vertRodR.setPosition(0.2);
+                vertRodR.setPosition(0.16);
                 return false;
             }
         }
@@ -450,7 +447,7 @@ public class BlueBasket extends LinearOpMode {
         public class VertRodLTransfer implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                vertRodL.setPosition(0.8);
+                vertRodL.setPosition(0.94);
                 return false;
             }
         }
@@ -491,7 +488,7 @@ public class BlueBasket extends LinearOpMode {
         public class RIntakeUp implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                rodIntakeR.setPosition(0.4);
+                rodIntakeR.setPosition(0.32);
                 return false;
             }
         }
@@ -521,7 +518,7 @@ public class BlueBasket extends LinearOpMode {
         public class LIntakeUp implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                rodIntakeL.setPosition(0.6);
+                rodIntakeL.setPosition(0.68);
                 return false;
             }
         }
@@ -554,170 +551,186 @@ public class BlueBasket extends LinearOpMode {
         RodIntakeR rodIntakeR = new RodIntakeR(hardwareMap);
         RodIntakeL rodIntakeL = new RodIntakeL(hardwareMap);
 
-        TrajectoryActionBuilder toBasket = drive.actionBuilder(initialPose)
-                //to bar
-                .strafeToLinearHeading(new Vector2d(26, -6), Math.PI/4);
-        TrajectoryActionBuilder ihatelife = toBasket.fresh()
-                //to bar
-                .strafeToLinearHeading(new Vector2d(28, -4), Math.PI/4);
-        TrajectoryActionBuilder ihatelife2 = ihatelife.fresh()
-                //to bar
-                .strafeToLinearHeading(new Vector2d(26, -6), Math.PI/4);
 
-        TrajectoryActionBuilder pickupSample1 = toBasket.fresh()
-                .strafeToLinearHeading(new Vector2d(20, -20), -Math.PI/2);
-        TrajectoryActionBuilder pickupSample2 = toBasket.fresh()
-                .strafeToLinearHeading(new Vector2d(28, -20), -Math.PI/2);
-        TrajectoryActionBuilder park = toBasket.fresh()
-                .strafeToLinearHeading(new Vector2d(2, -30), -Math.PI);
+        TrajectoryActionBuilder startToBar = drive.actionBuilder(initialPose)
+                //to bar
+                .strafeToConstantHeading(new Vector2d(31, 5));
+
+        TrajectoryActionBuilder pushSamples = startToBar.fresh()
+                //to bar
+                .strafeToConstantHeading(new Vector2d(28, -27))
+                .strafeToConstantHeading(new Vector2d(48, -27))
+                .strafeToConstantHeading(new Vector2d(48, -38))
+                .strafeToConstantHeading(new Vector2d(12, -38))
+                .strafeToConstantHeading(new Vector2d(48, -38))
+                .strafeToConstantHeading(new Vector2d(48, -48))
+                .strafeToConstantHeading(new Vector2d(12, -48))
+
+                .strafeToConstantHeading(new Vector2d(15, -48))
+                .strafeToLinearHeading(new Vector2d(3, -24), -(3*Math.PI)/4);
 
 
-        Actions.runBlocking(clawR.rSpecimenClose());
-        Actions.runBlocking(clawL.lSpecimenClose());
-        Actions.runBlocking(vertRodR.vertRodRTransfer());
-        Actions.runBlocking(vertRodL.vertRodLTransfer());
+
+
+//        TrajectoryActionBuilder score1 = startToBar.fresh()
+//                //to bar
+//                .strafeToConstantHeading(new Vector2d(32, 5));
+
+
+        TrajectoryActionBuilder barToHuman = startToBar.fresh()
+                //to bar
+                .strafeToLinearHeading(new Vector2d(12, -39), -Math.PI);
+
+        TrajectoryActionBuilder scoreSpeci2 = barToHuman.fresh()
+                //to bar
+                .turnTo(0)
+                .strafeToConstantHeading(new Vector2d(32.5, 3));
+
+        TrajectoryActionBuilder score2 = scoreSpeci2.fresh()
+                //to bar
+                .strafeToConstantHeading(new Vector2d(33.5, 3));
+        TrajectoryActionBuilder parked = score2.fresh()
+                //to bar
+                .strafeToConstantHeading(new Vector2d(5, -39));
+
+
+
+
+
+//during init
+//        Actions.runBlocking(clawR.rSpecimenClose());
+//        Actions.runBlocking(clawL.lSpecimenClose());
+//        Actions.runBlocking(vertRodL.vertRodLTransfer());
+//        Actions.runBlocking(vertRodR.vertRodRTransfer());
+
+//TO CHECK: IF INTAKER AND INTAKEL CAN GO UP AND DOWN WHILE OPEN
+        //maybe have intakeR and intake Lopen????
 
         waitForStart();
-        Action to_basket_action = toBasket.build();
-        Action pickup_sample_1_action = pickupSample1.build();
-        Action pickup_sample_2_action = pickupSample2.build();
-        Action park_action = park.build();
-        Action i_hate_life_action = ihatelife.build();
-        Action i_hate_life_2_action = ihatelife2.build();
+
+        Action start_to_bar_action = startToBar.build();
+
+        Action push_samples_action = pushSamples.build();
+
+//        Action score1_action = score1.build();
+        Action bar_to_human_action = barToHuman.build();
+
+        Action score_speci_2_action = scoreSpeci2.build();
+        Action score2_action = score2.build();
+
+
+        Action parked_action = parked.build();
+
+
 
 
         if (isStopRequested()) return;
 
         Actions.runBlocking(
                 new SequentialAction(
-                        new ParallelAction(
-                                to_basket_action,
-                                frArm.frArmToBucket(),
-                                flArm.flArmToBucket(),
-                                vertRodR.vertRodRScore(),
-                                vertRodL.vertRodLScore()
-                        ),
+                        start_to_bar_action,
 
-                        i_hate_life_action,
-
-                        new ParallelAction(
-                                clawR.rSpecimenOpen(),
-                                clawL.lSpecimenOpen()
-                        ),
-
-                        i_hate_life_2_action,
-
-                        new ParallelAction(
-                                frArm.frArmToZero(),
-                                flArm.flArmToZero()
-                        )
-                        //scored 1 in bucket
-
-////ALLLLL THEOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
-//
+                        push_samples_action
 //                        new ParallelAction(
-//                                frArm.frArmToZero(),
-//                                flArm.flArmToZero(),
-//                                pickup_sample_1_action
-//                        ),
-//
-//                        new ParallelAction(
-//                                rodIntakeR.rIntakeDown(),
-//                                rodIntakeL.lIntakeDown(),
-//                                //maybe add sleep action!!
-//                                intakeR.rIntakeOpen(),
-//                                intakeL.lIntakeOpen()
-//                        ),
-//
-//                        new ParallelAction(
-//                                intakeR.rIntakeClose(),
-//                                intakeL.lIntakeClose(),
-//                                //maybe add sleep action
-//                                rodIntakeL.lIntakeUp(),
-//                                rodIntakeR.rIntakeUp()
-//                        ),
-//
-//                        new ParallelAction(
-//                                vertRodR.vertRodRTransfer(),
-//                                vertRodL.vertRodLTransfer()
-//                        ),
-//
-//                        new ParallelAction(
-//                                clawR.rSpecimenClose(),
-//                                clawL.lSpecimenClose()
-//                        ),
-//
-//                        new ParallelAction(
-//                                intakeR.rIntakeOpen(),
-//                                intakeL.lIntakeOpen()
-//                        ),
-//
-//                        new ParallelAction(
-//                                to_basket_action,
-//                                frArm.frArmToBucket(),
-//                                flArm.flArmToBucket(),
+//                                start_to_bar_action,
+//                                frArm.frArmToBar(),
+//                                flArm.flArmToBar(),
 //                                vertRodR.vertRodRScore(),
 //                                vertRodL.vertRodLScore()
 //                        ),
 //
-//                        //scored 2 in bucket
-//
 //                        new ParallelAction(
-//                                frArm.frArmToZero(),
-//                                flArm.flArmToZero(),
-//                                pickup_sample_2_action
+//                                frArm.frArmScore(),
+//                                flArm.flArmScore()
 //                        ),
 //
-//                        new ParallelAction(
-//                                rodIntakeR.rIntakeDown(),
-//                                rodIntakeL.lIntakeDown(),
-//                                //maybe add sleep action!!
-//                                intakeR.rIntakeOpen(),
-//                                intakeL.lIntakeOpen()
-//                        ),
+////                        score1_action,
 //
 //                        new ParallelAction(
-//                                intakeR.rIntakeClose(),
-//                                intakeL.lIntakeClose(),
-//                                //maybe add sleep action
-//                                rodIntakeL.lIntakeUp(),
-//                                rodIntakeR.rIntakeUp()
-//                        ),
-//
-//                        new ParallelAction(
-//                                vertRodR.vertRodRTransfer(),
-//                                vertRodL.vertRodLTransfer()
-//                        ),
-//
-//                        new ParallelAction(
-//                                clawR.rSpecimenClose(),
-//                                clawL.lSpecimenClose()
-//                        ),
-//
-//                        new ParallelAction(
-//                                intakeR.rIntakeOpen(),
-//                                intakeL.lIntakeOpen()
-//                        ),
-//
-//                        new ParallelAction(
-//                                to_basket_action,
-//                                frArm.frArmToBucket(),
-//                                flArm.flArmToBucket(),
-//                                vertRodR.vertRodRScore(),
-//                                vertRodL.vertRodLScore()
-//                        ),
-//
-//                        //scored 3 in basket
-//
-//                        new ParallelAction(
-//                                frArm.frArmToZero(),
-//                                flArm.flArmToZero(),
-//                                park_action
+//                                clawR.rSpecimenOpen(),
+//                                clawL.lSpecimenOpen()
 //                        )
+
+
+//OINSFOIJASFOIAFPJIASFIJASFIOASPJFD
+
+//                        new ParallelAction(
+//                                frArm.frArmToZero(),
+//                                flArm.flArmToZero(),
+//                                //adjust values to line up with speci
+//                                bar_to_human_action
+//                        ),
 //
+//                        new ParallelAction(
+//                                rodIntakeR.rIntakeDown(),
+//                                rodIntakeL.lIntakeDown(),
+//                                intakeR.rIntakeOpen(),
+//                                intakeL.lIntakeOpen(),
+//                                new SleepAction(1.5)
+//                        ),
+//
+//                        new ParallelAction(
+//                                intakeR.rIntakeClose(),
+//                                intakeL.lIntakeClose(),
+//                                new SleepAction(0.5)
+//                        ),
+//
+//                        new ParallelAction(
+//                                rodIntakeL.lIntakeUp(),
+//                                rodIntakeR.rIntakeUp(),
+//                                new SleepAction(1)
+//                        ),
+//
+//                        new ParallelAction(
+//                                vertRodR.vertRodRTransfer(),
+//                                vertRodL.vertRodLTransfer(),
+//                                new SleepAction(1)
+//                        ),
+////
+//                        new ParallelAction(
+//                                clawR.rSpecimenClose(),
+//                                clawL.lSpecimenClose(),
+//                                new SleepAction(0.75)
+//                        ),
+////
+//                        new ParallelAction(
+//                                intakeR.rIntakeOpen(),
+//                                intakeL.lIntakeOpen(),
+//                                new SleepAction(0.5)
+//                        ),
+//
+////
+//                        new ParallelAction(
+//                                vertRodR.vertRodRScore(),
+//                                vertRodL.vertRodLScore(),
+//                                //CHANGE NUM BASED ON WHAT SPECI IT IS
+//                                score_speci_2_action,
+//
+//                                frArm.frArmToBar(),
+//                                flArm.flArmToBar()
+//                        ),
+//
+//                        new ParallelAction(
+//                                frArm.frArmScore(),
+//                                flArm.flArmScore()
+//                        ),
+//
+//                        score2_action,
+//
+//                        new ParallelAction(
+//                                clawR.rSpecimenOpen(),
+//                                clawL.lSpecimenOpen()
+//                        ),
+//                        //scored speci 4
+//
+//                        new ParallelAction(
+//                                frArm.frArmToZero(),
+//                                flArm.flArmToZero(),
+//                                //adjust values to line up with speci
+//                                parked_action
+//                        )
+
 //                        //parked
-
-
 
                 )
 

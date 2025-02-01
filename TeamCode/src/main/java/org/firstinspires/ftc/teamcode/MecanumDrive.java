@@ -247,15 +247,6 @@ public final class MecanumDrive {
         //   see https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/index.html
         lazyImu = new LazyImu(hardwareMap, "imu", new RevHubOrientationOnRobot(
                 PARAMS.logoFacingDirection, PARAMS.usbFacingDirection)
-//                new Orientation(
-//                        AxesReference.INTRINSIC,
-//                        AxesOrder.ZYX,
-//                        AngleUnit.DEGREES,
-//                        0,
-//                        0,
-//                        0,
-//                        0  // acquisitionTime, not used
-//                ))
         );
 
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
