@@ -556,40 +556,49 @@ public class TestingStrafe extends LinearOpMode {
                 //to bar
                 .strafeToConstantHeading(new Vector2d(31, 5));
 
-        TrajectoryActionBuilder pushSamples = startToBar.fresh()
+        TrajectoryActionBuilder backFromBar = startToBar.fresh()
+                .strafeToConstantHeading(new Vector2d(25, -27));
+
+
+
+        TrajectoryActionBuilder pushSamples = backFromBar.fresh()
                 //to bar
-                .strafeToConstantHeading(new Vector2d(28, -27))
-                .strafeToConstantHeading(new Vector2d(48, -27))
-                .strafeToConstantHeading(new Vector2d(48, -38))
+                .strafeToConstantHeading(new Vector2d(49, -27))
+                .strafeToConstantHeading(new Vector2d(49, -38))
                 .strafeToConstantHeading(new Vector2d(12, -38))
-                .strafeToConstantHeading(new Vector2d(48, -38))
-                .strafeToConstantHeading(new Vector2d(48, -48))
+                .strafeToConstantHeading(new Vector2d(49, -38))
+                .strafeToConstantHeading(new Vector2d(49, -48))
                 .strafeToConstantHeading(new Vector2d(12, -48))
-
-                .strafeToConstantHeading(new Vector2d(15, -48))
-                .strafeToLinearHeading(new Vector2d(3, -24), -(3*Math.PI)/4);
-
-
+                .strafeToConstantHeading(new Vector2d(12, -24))
+                .turnTo(-(5*Math.PI) / 6)
+                .strafeToConstantHeading(new Vector2d(9.5, -25.5));
 
 
-//        TrajectoryActionBuilder score1 = startToBar.fresh()
-//                //to bar
-//                .strafeToConstantHeading(new Vector2d(32, 5));
 
-
-        TrajectoryActionBuilder barToHuman = startToBar.fresh()
+        TrajectoryActionBuilder score2 = pushSamples.fresh()
                 //to bar
-                .strafeToLinearHeading(new Vector2d(12, -39), -Math.PI);
+                .strafeToLinearHeading(new Vector2d(15, 3), 0)
+                .strafeToConstantHeading(new Vector2d(31, 3));
 
-        TrajectoryActionBuilder scoreSpeci2 = barToHuman.fresh()
+        TrajectoryActionBuilder pickUp3 = score2.fresh()
                 //to bar
-                .turnTo(0)
-                .strafeToConstantHeading(new Vector2d(32.5, 3));
+                .strafeToLinearHeading(new Vector2d(9.5, -25.5), -(5*Math.PI) / 6);
 
-        TrajectoryActionBuilder score2 = scoreSpeci2.fresh()
+        TrajectoryActionBuilder score3 = pickUp3.fresh()
                 //to bar
-                .strafeToConstantHeading(new Vector2d(33.5, 3));
-        TrajectoryActionBuilder parked = score2.fresh()
+                .strafeToLinearHeading(new Vector2d(31, 1), 0)
+                .strafeToConstantHeading(new Vector2d(15, 3));
+
+        TrajectoryActionBuilder pickUp4 = score3.fresh()
+                //to bar
+                .strafeToLinearHeading(new Vector2d(9.5, -25.5), -(5*Math.PI) / 6);
+
+        TrajectoryActionBuilder score4 = pickUp4.fresh()
+                //to bar
+                .strafeToLinearHeading(new Vector2d(31, -1), 0)
+                .strafeToConstantHeading(new Vector2d(15, 3));
+
+        TrajectoryActionBuilder parked = score4.fresh()
                 //to bar
                 .strafeToConstantHeading(new Vector2d(5, -39));
 
@@ -598,10 +607,10 @@ public class TestingStrafe extends LinearOpMode {
 
 
 //during init
-//        Actions.runBlocking(clawR.rSpecimenClose());
-//        Actions.runBlocking(clawL.lSpecimenClose());
-//        Actions.runBlocking(vertRodL.vertRodLTransfer());
-//        Actions.runBlocking(vertRodR.vertRodRTransfer());
+        Actions.runBlocking(clawR.rSpecimenClose());
+        Actions.runBlocking(clawL.lSpecimenClose());
+        Actions.runBlocking(vertRodL.vertRodLTransfer());
+        Actions.runBlocking(vertRodR.vertRodRTransfer());
 
 //TO CHECK: IF INTAKER AND INTAKEL CAN GO UP AND DOWN WHILE OPEN
         //maybe have intakeR and intake Lopen????
@@ -610,13 +619,16 @@ public class TestingStrafe extends LinearOpMode {
 
         Action start_to_bar_action = startToBar.build();
 
+        Action back_from_bar_action = backFromBar.build();
         Action push_samples_action = pushSamples.build();
 
-//        Action score1_action = score1.build();
-        Action bar_to_human_action = barToHuman.build();
-
-        Action score_speci_2_action = scoreSpeci2.build();
         Action score2_action = score2.build();
+
+        Action pick_up_3_action = pickUp3.build();
+        Action score3_action = score3.build();
+
+        Action pick_up_4_action = pickUp4.build();
+        Action score4_action = score4.build();
 
 
         Action parked_action = parked.build();
@@ -629,8 +641,9 @@ public class TestingStrafe extends LinearOpMode {
         Actions.runBlocking(
                 new SequentialAction(
                         start_to_bar_action,
-
-                        push_samples_action
+                        back_from_bar_action,
+                        push_samples_action,
+                        score2_action
 //                        new ParallelAction(
 //                                start_to_bar_action,
 //                                frArm.frArmToBar(),
@@ -644,21 +657,17 @@ public class TestingStrafe extends LinearOpMode {
 //                                flArm.flArmScore()
 //                        ),
 //
-////                        score1_action,
-//
 //                        new ParallelAction(
 //                                clawR.rSpecimenOpen(),
 //                                clawL.lSpecimenOpen()
-//                        )
-
-
-//OINSFOIJASFOIAFPJIASFIJASFIOASPJFD
-
+//                        ),
+//
+//                        back_from_bar_action,
+//
 //                        new ParallelAction(
 //                                frArm.frArmToZero(),
 //                                flArm.flArmToZero(),
-//                                //adjust values to line up with speci
-//                                bar_to_human_action
+//                                push_samples_action
 //                        ),
 //
 //                        new ParallelAction(
@@ -680,7 +689,7 @@ public class TestingStrafe extends LinearOpMode {
 //                                rodIntakeR.rIntakeUp(),
 //                                new SleepAction(1)
 //                        ),
-//
+////
 //                        new ParallelAction(
 //                                vertRodR.vertRodRTransfer(),
 //                                vertRodL.vertRodLTransfer(),
@@ -698,22 +707,24 @@ public class TestingStrafe extends LinearOpMode {
 //                                intakeL.lIntakeOpen(),
 //                                new SleepAction(0.5)
 //                        ),
-//
 ////
+//////
 //                        new ParallelAction(
 //                                vertRodR.vertRodRScore(),
 //                                vertRodL.vertRodLScore(),
-//                                //CHANGE NUM BASED ON WHAT SPECI IT IS
-//                                score_speci_2_action,
+//
+//                                score2_action,
 //
 //                                frArm.frArmToBar(),
 //                                flArm.flArmToBar()
 //                        ),
-//
+////
 //                        new ParallelAction(
 //                                frArm.frArmScore(),
 //                                flArm.flArmScore()
-//                        ),
+//                        )
+
+//////////////////////////////
 //
 //                        score2_action,
 //
