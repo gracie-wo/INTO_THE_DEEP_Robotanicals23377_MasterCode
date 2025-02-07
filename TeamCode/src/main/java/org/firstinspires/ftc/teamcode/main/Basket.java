@@ -416,15 +416,17 @@ public class Basket extends LinearOpMode {
             vertRodR = hardwareMap.get(Servo.class, "vertRodR");
         }
 
-        public Action vertRodRTransfer() {
-            return new VertRodRTransfer();
-        }
         public class VertRodRTransfer implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                vertRodR.setPosition(0.2);
+                vertRodR.setPosition(0.16);
                 return false;
             }
+        }
+
+
+        public Action vertRodRTransfer() {
+            return new VertRodRTransfer();
         }
 
         public class VertRodRScore implements Action {
@@ -449,7 +451,7 @@ public class Basket extends LinearOpMode {
         public class VertRodLTransfer implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                vertRodL.setPosition(0.8);
+                vertRodL.setPosition(0.84);
                 return false;
             }
         }
@@ -555,44 +557,44 @@ public class Basket extends LinearOpMode {
 
         TrajectoryActionBuilder toBasket = drive.actionBuilder(initialPose)
                 //to bar
-                .strafeToLinearHeading(new Vector2d(26, -8), Math.PI/4);
+                .strafeToLinearHeading(new Vector2d(24, -8), Math.PI/4);
         TrajectoryActionBuilder forwardsScore1 = toBasket.fresh()
                 //to bar
                 .strafeToConstantHeading(new Vector2d(28, -4));
         TrajectoryActionBuilder backwardsScore1 = forwardsScore1.fresh()
                 //to bar
-                .strafeToConstantHeading(new Vector2d(26, -8));
+                .strafeToConstantHeading(new Vector2d(24, -8));
         TrajectoryActionBuilder pickup2 = backwardsScore1.fresh()
                 //to bar
                 .strafeToLinearHeading(new Vector2d(17, -26), -Math.PI/2);
         TrajectoryActionBuilder score2 = pickup2.fresh()
                 //to bar
-                .strafeToLinearHeading(new Vector2d(26, -8), Math.PI/4);
+                .strafeToLinearHeading(new Vector2d(24, -8), Math.PI/4);
         TrajectoryActionBuilder forwardsScore2 = score2.fresh()
                 //to bar
                 .strafeToConstantHeading(new Vector2d(28, -4));
         TrajectoryActionBuilder backwardsScore2 = forwardsScore2.fresh()
                 //to bar
-                .strafeToConstantHeading(new Vector2d(26, -8));
+                .strafeToConstantHeading(new Vector2d(24, -8));
 
         TrajectoryActionBuilder pickup3 = backwardsScore2.fresh()
                 //to bar
-                .strafeToLinearHeading(new Vector2d(27, -28), -Math.PI/2);
+                .strafeToLinearHeading(new Vector2d(27, -26), -Math.PI/2);
         TrajectoryActionBuilder score3 = pickup3.fresh()
                 //to bar
-                .strafeToLinearHeading(new Vector2d(26, -8), Math.PI/4);
+                .strafeToLinearHeading(new Vector2d(24, -8), Math.PI/4);
         TrajectoryActionBuilder forwardsScore3 = score3.fresh()
                 //to bar
                 .strafeToConstantHeading(new Vector2d(28, -4));
         TrajectoryActionBuilder backwardsScore3 = forwardsScore3.fresh()
                 //to bar
-                .strafeToConstantHeading(new Vector2d(26, -8));
+                .strafeToConstantHeading(new Vector2d(24, -8));
         TrajectoryActionBuilder toPark = backwardsScore3.fresh()
                 //to bar
-                .strafeToConstantHeading(new Vector2d(10, -58));
+                .strafeToConstantHeading(new Vector2d(1, -49))
+                .turnTo(Math.PI);
         TrajectoryActionBuilder toPark2 = toPark.fresh()
-                .turnTo(Math.PI)
-                .strafeToConstantHeading(new Vector2d(6, -58));
+                .strafeToConstantHeading(new Vector2d(-11, -49));
 
 
 
@@ -790,9 +792,9 @@ public class Basket extends LinearOpMode {
                                 frArm.frArmToBar(),
                                 flArm.flArmToBar(),
                                 to_park_action
-                        ),
+                        )
 
-                        to_park2_action
+//                        to_park2_action
 
                 )
 

@@ -310,10 +310,10 @@ public class TeleOpMain extends LinearOpMode {
 
             if(gamepad2.left_bumper){
                 FRArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                FRArm.setTargetPosition(2850);
+                FRArm.setTargetPosition(2950);
 
                 FLArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                FLArm.setTargetPosition(2850);
+                FLArm.setTargetPosition(2950);
 
 
                 FRArm.setPower(-1);
