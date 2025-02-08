@@ -144,7 +144,7 @@ public class TeleOpMain extends LinearOpMode {
             if (gamepad1.dpad_right){
                 moving = true;
                 sampleArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                sampleArm.setTargetPosition(0);
+                sampleArm.setTargetPosition(50);
                 sampleArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 sampleArm.setPower(-0.85);
             } else if (gamepad1.dpad_up){

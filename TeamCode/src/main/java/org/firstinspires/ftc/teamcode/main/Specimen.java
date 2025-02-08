@@ -26,6 +26,43 @@ import org.firstinspires.ftc.teamcode.MecanumDrive;
 @Autonomous(name = "Specimen", group = "Autonomous")
 public class Specimen extends LinearOpMode {
 
+    public class HoriArm {
+        private DcMotorEx horiArm;
+
+        public HoriArm(HardwareMap hardwareMap) {
+            horiArm = hardwareMap.get(DcMotorEx.class, "sampleArm");
+            horiArm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            horiArm.setDirection(DcMotorSimple.Direction.REVERSE);
+            horiArm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        }
+
+        public class HoriArmStart implements Action {
+            private boolean initialized = false;
+
+            @Override
+            public boolean run(@NonNull TelemetryPacket packet) {
+                if (!initialized) {
+                    horiArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                    horiArm.setTargetPosition(50);
+                    horiArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                    horiArm.setPower(0.5);
+                    initialized = true;
+                }
+
+                if (horiArm.getCurrentPosition() < 50) {
+                    return true;
+                } else {
+                    return false;
+                }
+
+            }
+        }
+
+        public Action horiArmStart() {
+            return new HoriArmStart();
+        }
+    }
+
     public class FRArm{
         private DcMotorEx frArm;
         public FRArm(HardwareMap hardwareMap) {
@@ -535,6 +572,8 @@ public class Specimen extends LinearOpMode {
 //        Pose2d pose1 = new Pose2d(24, 15, Math.toRadians(0));
         MecanumDrive drive = new MecanumDrive(hardwareMap, initialPose);
 
+        HoriArm horiArm = new HoriArm(hardwareMap);
+
         FRArm frArm = new FRArm(hardwareMap);
         FLArm flArm = new FLArm(hardwareMap);
 
@@ -553,7 +592,7 @@ public class Specimen extends LinearOpMode {
 
         TrajectoryActionBuilder startToBar = drive.actionBuilder(initialPose)
                 //to bar
-                .strafeToConstantHeading(new Vector2d(31, 5));
+                .strafeToConstantHeading(new Vector2d(31, 6));
 
         TrajectoryActionBuilder backFromBar = startToBar.fresh()
                 .strafeToConstantHeading(new Vector2d(25, -27));
@@ -565,9 +604,6 @@ public class Specimen extends LinearOpMode {
                 .strafeToConstantHeading(new Vector2d(49, -27))
                 .strafeToConstantHeading(new Vector2d(49, -38))
                 .strafeToConstantHeading(new Vector2d(12, -38))
-                .strafeToConstantHeading(new Vector2d(49, -38))
-                .strafeToConstantHeading(new Vector2d(49, -48))
-                .strafeToConstantHeading(new Vector2d(12, -48))
                 .strafeToConstantHeading(new Vector2d(12, -24))
                 .turnTo(-(5*Math.PI) / 6)
                 .strafeToConstantHeading(new Vector2d(9.5, -25.5));
@@ -581,23 +617,27 @@ public class Specimen extends LinearOpMode {
 
         TrajectoryActionBuilder pickUp3 = score2.fresh()
                 //to bar
-                .strafeToLinearHeading(new Vector2d(9.5, -25.5), -(5*Math.PI) / 6);
+                .strafeToLinearHeading(new Vector2d(12, -24), -(5*Math.PI) / 6)
+
+                .strafeToConstantHeading(new Vector2d(9.5, -25.5));
 
         TrajectoryActionBuilder score3 = pickUp3.fresh()
                 //to bar
-                .strafeToLinearHeading(new Vector2d(31, 1), 0)
-                .strafeToConstantHeading(new Vector2d(15, 3));
+                .strafeToLinearHeading(new Vector2d(15, 0.5), 0)
+                .strafeToConstantHeading(new Vector2d(31, 0.5));
 
-        TrajectoryActionBuilder pickUp4 = score3.fresh()
-                //to bar
-                .strafeToLinearHeading(new Vector2d(9.5, -25.5), -(5*Math.PI) / 6);
 
-        TrajectoryActionBuilder score4 = pickUp4.fresh()
-                //to bar
-                .strafeToLinearHeading(new Vector2d(31, -1), 0)
-                .strafeToConstantHeading(new Vector2d(15, 3));
 
-        TrajectoryActionBuilder parked = score4.fresh()
+//        TrajectoryActionBuilder pickUp4 = score3.fresh()
+//                //to bar
+//                .strafeToLinearHeading(new Vector2d(9.5, -25.5), -(5*Math.PI) / 6);
+//
+//        TrajectoryActionBuilder score4 = pickUp4.fresh()
+//                //to bar
+//                .strafeToLinearHeading(new Vector2d(31, -1), 0)
+//                .strafeToConstantHeading(new Vector2d(15, 3));
+
+        TrajectoryActionBuilder parked = score3.fresh()
                 //to bar
                 .strafeToConstantHeading(new Vector2d(5, -39));
 
@@ -611,6 +651,7 @@ public class Specimen extends LinearOpMode {
         Actions.runBlocking(clawL.lSpecimenClose());
         Actions.runBlocking(vertRodL.vertRodLTransfer());
         Actions.runBlocking(vertRodR.vertRodRTransfer());
+        Actions.runBlocking(horiArm.horiArmStart());
 
 //TO CHECK: IF INTAKER AND INTAKEL CAN GO UP AND DOWN WHILE OPEN
         //maybe have intakeR and intake Lopen????
@@ -626,9 +667,9 @@ public class Specimen extends LinearOpMode {
 
         Action pick_up_3_action = pickUp3.build();
         Action score3_action = score3.build();
-
-        Action pick_up_4_action = pickUp4.build();
-        Action score4_action = score4.build();
+//
+//        Action pick_up_4_action = pickUp4.build();
+//        Action score4_action = score4.build();
 
 
         Action parked_action = parked.build();
@@ -697,7 +738,7 @@ public class Specimen extends LinearOpMode {
 
                                                 rodIntakeL.lIntakeUp(),
                                                 rodIntakeR.rIntakeUp(),
-                                                new SleepAction(0.75)
+                                                new SleepAction(0.8)
                                         ),
 
                                         new ParallelAction(
@@ -728,24 +769,93 @@ public class Specimen extends LinearOpMode {
                         new ParallelAction(
                                 frArm.frArmScore(),
                                 flArm.flArmScore()
-                        )
+                        ),
 
-//////////////////////////////
+                        new ParallelAction(
+                                clawR.rSpecimenOpen(),
+                                clawL.lSpecimenOpen()
+                        ),
+
+                        new ParallelAction(
+                                pick_up_3_action,
+                                frArm.frArmToZero(),
+                                flArm.flArmToZero()
+                        ),
+
+                        new ParallelAction(
+                                clawR.rSpecimenOpen(),
+                                clawL.lSpecimenOpen(),
+                                vertRodL.vertRodLScore(),
+                                vertRodR.vertRodRScore(),
+
+                                rodIntakeR.rIntakeDown(),
+                                rodIntakeL.lIntakeDown(),
+                                intakeR.rIntakeOpen(),
+                                intakeL.lIntakeOpen(),
+                                new SleepAction(1.1)
+                        ),
 //
-//                        score2_action,
+                        new ParallelAction(
+                                intakeR.rIntakeClose(),
+                                intakeL.lIntakeClose(),
+                                new SleepAction(0.1)
+                        ),
+
+                        new ParallelAction(
+                                score3_action,
+
+                                new SequentialAction(
 //
-//                        new ParallelAction(
-//                                clawR.rSpecimenOpen(),
-//                                clawL.lSpecimenOpen()
-//                        ),
-//                        //scored speci 4
-//
-//                        new ParallelAction(
-//                                frArm.frArmToZero(),
-//                                flArm.flArmToZero(),
-//                                //adjust values to line up with speci
-//                                parked_action
-//                        )
+                                        new ParallelAction(
+                                                vertRodR.vertRodRTransfer(),
+                                                vertRodL.vertRodLTransfer(),
+
+                                                rodIntakeL.lIntakeUp(),
+                                                rodIntakeR.rIntakeUp(),
+                                                new SleepAction(0.8)
+                                        ),
+
+                                        new ParallelAction(
+                                                clawR.rSpecimenClose(),
+                                                clawL.lSpecimenClose(),
+                                                new SleepAction(0.1)
+                                        ),
+
+////
+                                        new ParallelAction(
+                                                intakeR.rIntakeOpen(),
+                                                intakeL.lIntakeOpen(),
+                                                new SleepAction(0.1)
+                                        ),
+
+                                        new ParallelAction(
+                                                vertRodR.vertRodRScore(),
+                                                vertRodL.vertRodLScore()
+                                        ),
+
+                                        new ParallelAction(
+                                                frArm.frArmToBar(),
+                                                flArm.flArmToBar()
+                                        )
+                                )
+                        ),
+////
+                        new ParallelAction(
+                                frArm.frArmScore(),
+                                flArm.flArmScore()
+                        ),
+
+                        new ParallelAction(
+                                clawR.rSpecimenOpen(),
+                                clawL.lSpecimenOpen()
+                        ),
+
+                        new ParallelAction(
+                                frArm.frArmToZero(),
+                                flArm.flArmToZero(),
+                                //adjust values to line up with speci
+                                parked_action
+                        )
 
 //                        //parked
 

@@ -23,8 +23,45 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.MecanumDrive;
 
 @Config
-@Autonomous(name = "threeSpeci", group = "Autonomous")
-public class ThreeSpeci extends LinearOpMode {
+@Autonomous(name = "SpeciPosition", group = "Autonomous")
+public class SpeciPosition extends LinearOpMode {
+
+    public class HoriArm {
+        private DcMotorEx horiArm;
+
+        public HoriArm(HardwareMap hardwareMap) {
+            horiArm = hardwareMap.get(DcMotorEx.class, "sampleArm");
+            horiArm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            horiArm.setDirection(DcMotorSimple.Direction.REVERSE);
+            horiArm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        }
+
+        public class HoriArmStart implements Action {
+            private boolean initialized = false;
+
+            @Override
+            public boolean run(@NonNull TelemetryPacket packet) {
+                if (!initialized) {
+                    horiArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                    horiArm.setTargetPosition(50);
+                    horiArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                    horiArm.setPower(0.5);
+                    initialized = true;
+                }
+
+                if (horiArm.getCurrentPosition() < 50) {
+                    return true;
+                } else {
+                    return false;
+                }
+
+            }
+        }
+
+        public Action horiArmStart() {
+            return new HoriArmStart();
+        }
+    }
 
     public class FRArm{
         private DcMotorEx frArm;
@@ -535,6 +572,8 @@ public class ThreeSpeci extends LinearOpMode {
 //        Pose2d pose1 = new Pose2d(24, 15, Math.toRadians(0));
         MecanumDrive drive = new MecanumDrive(hardwareMap, initialPose);
 
+        HoriArm horiArm = new HoriArm(hardwareMap);
+
         FRArm frArm = new FRArm(hardwareMap);
         FLArm flArm = new FLArm(hardwareMap);
 
@@ -612,6 +651,7 @@ public class ThreeSpeci extends LinearOpMode {
         Actions.runBlocking(clawL.lSpecimenClose());
         Actions.runBlocking(vertRodL.vertRodLTransfer());
         Actions.runBlocking(vertRodR.vertRodRTransfer());
+        Actions.runBlocking(horiArm.horiArmStart());
 
 //TO CHECK: IF INTAKER AND INTAKEL CAN GO UP AND DOWN WHILE OPEN
         //maybe have intakeR and intake Lopen????
@@ -679,146 +719,7 @@ public class ThreeSpeci extends LinearOpMode {
                                 intakeR.rIntakeOpen(),
                                 intakeL.lIntakeOpen(),
                                 new SleepAction(1.1)
-                        ),
-//
-                        new ParallelAction(
-                                intakeR.rIntakeClose(),
-                                intakeL.lIntakeClose(),
-                                new SleepAction(0.1)
-                        ),
-
-                        new ParallelAction(
-                                score2_action,
-
-                                new SequentialAction(
-//
-                                        new ParallelAction(
-                                                vertRodR.vertRodRTransfer(),
-                                                vertRodL.vertRodLTransfer(),
-
-                                                rodIntakeL.lIntakeUp(),
-                                                rodIntakeR.rIntakeUp(),
-                                                new SleepAction(0.8)
-                                        ),
-
-                                        new ParallelAction(
-                                                clawR.rSpecimenClose(),
-                                                clawL.lSpecimenClose(),
-                                                new SleepAction(0.1)
-                                        ),
-
-////
-                                        new ParallelAction(
-                                                intakeR.rIntakeOpen(),
-                                                intakeL.lIntakeOpen(),
-                                                new SleepAction(0.1)
-                                        ),
-
-                                        new ParallelAction(
-                                                vertRodR.vertRodRScore(),
-                                                vertRodL.vertRodLScore()
-                                        ),
-
-                                        new ParallelAction(
-                                                frArm.frArmToBar(),
-                                                flArm.flArmToBar()
-                                        )
-                                )
-                        ),
-////
-                        new ParallelAction(
-                                frArm.frArmScore(),
-                                flArm.flArmScore()
-                        ),
-
-                        new ParallelAction(
-                                clawR.rSpecimenOpen(),
-                                clawL.lSpecimenOpen()
-                        ),
-
-                        new ParallelAction(
-                                pick_up_3_action,
-                                frArm.frArmToZero(),
-                                flArm.flArmToZero()
-                        ),
-
-                        new ParallelAction(
-                                clawR.rSpecimenOpen(),
-                                clawL.lSpecimenOpen(),
-                                vertRodL.vertRodLScore(),
-                                vertRodR.vertRodRScore(),
-
-                                rodIntakeR.rIntakeDown(),
-                                rodIntakeL.lIntakeDown(),
-                                intakeR.rIntakeOpen(),
-                                intakeL.lIntakeOpen(),
-                                new SleepAction(1.1)
-                        ),
-//
-                        new ParallelAction(
-                                intakeR.rIntakeClose(),
-                                intakeL.lIntakeClose(),
-                                new SleepAction(0.1)
-                        ),
-
-                        new ParallelAction(
-                                score3_action,
-
-                                new SequentialAction(
-//
-                                        new ParallelAction(
-                                                vertRodR.vertRodRTransfer(),
-                                                vertRodL.vertRodLTransfer(),
-
-                                                rodIntakeL.lIntakeUp(),
-                                                rodIntakeR.rIntakeUp(),
-                                                new SleepAction(0.8)
-                                        ),
-
-                                        new ParallelAction(
-                                                clawR.rSpecimenClose(),
-                                                clawL.lSpecimenClose(),
-                                                new SleepAction(0.1)
-                                        ),
-
-////
-                                        new ParallelAction(
-                                                intakeR.rIntakeOpen(),
-                                                intakeL.lIntakeOpen(),
-                                                new SleepAction(0.1)
-                                        ),
-
-                                        new ParallelAction(
-                                                vertRodR.vertRodRScore(),
-                                                vertRodL.vertRodLScore()
-                                        ),
-
-                                        new ParallelAction(
-                                                frArm.frArmToBar(),
-                                                flArm.flArmToBar()
-                                        )
-                                )
-                        ),
-////
-                        new ParallelAction(
-                                frArm.frArmScore(),
-                                flArm.flArmScore()
-                        ),
-
-                        new ParallelAction(
-                                clawR.rSpecimenOpen(),
-                                clawL.lSpecimenOpen()
-                        ),
-
-                        new ParallelAction(
-                                frArm.frArmToZero(),
-                                flArm.flArmToZero(),
-                                //adjust values to line up with speci
-                                parked_action
                         )
-
-//                        //parked
-
                 )
 
 

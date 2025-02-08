@@ -2,32 +2,65 @@ package org.firstinspires.ftc.teamcode.main;
 
 import androidx.annotation.NonNull;
 
-// RR-specific imports
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Action;
+import com.acmerobotics.roadrunner.ParallelAction;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.SleepAction;
 import com.acmerobotics.roadrunner.TrajectoryActionBuilder;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
-
-// Non-RR imports
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
+
 import org.firstinspires.ftc.teamcode.MecanumDrive;
 
-import com.acmerobotics.roadrunner.ParallelAction;
-
 @Config
-@Autonomous(name = "BASKET", group = "Autonomous")
+@Autonomous(name = "Basket", group = "Autonomous")
 public class Basket extends LinearOpMode {
+    public class HoriArm {
+        private DcMotorEx horiArm;
+
+        public HoriArm(HardwareMap hardwareMap) {
+            horiArm = hardwareMap.get(DcMotorEx.class, "sampleArm");
+            horiArm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            horiArm.setDirection(DcMotorSimple.Direction.REVERSE);
+            horiArm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        }
+
+        public class HoriArmStart implements Action {
+            private boolean initialized = false;
+
+            @Override
+            public boolean run(@NonNull TelemetryPacket packet) {
+                if (!initialized) {
+                    horiArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                    horiArm.setTargetPosition(50);
+                    horiArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                    horiArm.setPower(0.5);
+                    initialized = true;
+                }
+
+                if (horiArm.getCurrentPosition() < 50) {
+                    return true;
+                } else {
+                    return false;
+                }
+
+            }
+        }
+
+        public Action horiArmStart() {
+            return new HoriArmStart();
+        }
+    }
 
     public class FRArm{
         private DcMotorEx frArm;
@@ -44,13 +77,13 @@ public class Basket extends LinearOpMode {
             public boolean run(@NonNull TelemetryPacket packet) {
                 if (!initialized) {
                     frArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                    frArm.setTargetPosition(1640);
+                    frArm.setTargetPosition(2400);
                     frArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    frArm.setPower(0.5);
+                    frArm.setPower(1);
                     initialized = true;
                 }
 
-                if(frArm.getCurrentPosition() < 1640){
+                if(frArm.getCurrentPosition() < 2400){
                     return true;
                 } else {
                     return false;
@@ -119,12 +152,12 @@ public class Basket extends LinearOpMode {
             public boolean run(@NonNull TelemetryPacket packet) {
                 if(!initialized) {
                     frArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                    frArm.setTargetPosition(2690);
+                    frArm.setTargetPosition(2740);
                     frArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                     frArm.setPower(0.5);
                     initialized = true;
                 }
-                if(frArm.getCurrentPosition() < 2690){
+                if(frArm.getCurrentPosition() < 2740){
                     packet.put("position", frArm.getCurrentPosition());
                     return true;
                 } else {
@@ -174,12 +207,12 @@ public class Basket extends LinearOpMode {
             public boolean run(@NonNull TelemetryPacket packet) {
                 if (!initialized) {
                     flArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                    flArm.setTargetPosition(1640);
+                    flArm.setTargetPosition(2400);
                     flArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    flArm.setPower(0.5);
+                    flArm.setPower(1);
                     initialized = true;
                 }
-                if (flArm.getCurrentPosition() < 1640) {
+                if (flArm.getCurrentPosition() < 2400) {
                     packet.put("position", flArm.getCurrentPosition());
                     return true;
                 } else {
@@ -250,13 +283,13 @@ public class Basket extends LinearOpMode {
             public boolean run(@NonNull TelemetryPacket packet) {
                 if (!initialized) {
                     flArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                    flArm.setTargetPosition(2690);
+                    flArm.setTargetPosition(2740);
                     flArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                     flArm.setPower(1);
                     initialized = true;
                 }
 
-                if (flArm.getCurrentPosition() < 2690) {
+                if (flArm.getCurrentPosition() < 2740) {
                     packet.put("position", flArm.getCurrentPosition());
                     return true;
                 } else {
@@ -432,7 +465,7 @@ public class Basket extends LinearOpMode {
         public class VertRodRScore implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                vertRodR.setPosition(0.5);
+                vertRodR.setPosition(0.55);
                 return false;
             }
         }
@@ -462,7 +495,7 @@ public class Basket extends LinearOpMode {
         public class VertRodLScore implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                vertRodL.setPosition(0.5);
+                vertRodL.setPosition(0.45);
                 return false;
             }
         }
@@ -492,7 +525,7 @@ public class Basket extends LinearOpMode {
         public class RIntakeUp implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                rodIntakeR.setPosition(0.4);
+                rodIntakeR.setPosition(0.32);
                 return false;
             }
         }
@@ -522,7 +555,7 @@ public class Basket extends LinearOpMode {
         public class LIntakeUp implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
-                rodIntakeL.setPosition(0.6);
+                rodIntakeL.setPosition(0.68);
                 return false;
             }
         }
@@ -539,6 +572,8 @@ public class Basket extends LinearOpMode {
         Pose2d initialPose = new Pose2d(0, 0, Math.toRadians(0));
 //        Pose2d pose1 = new Pose2d(24, 15, Math.toRadians(0));
         MecanumDrive drive = new MecanumDrive(hardwareMap, initialPose);
+
+        HoriArm horiArm = new HoriArm(hardwareMap);
 
         FRArm frArm = new FRArm(hardwareMap);
         FLArm flArm = new FLArm(hardwareMap);
@@ -557,44 +592,43 @@ public class Basket extends LinearOpMode {
 
         TrajectoryActionBuilder toBasket = drive.actionBuilder(initialPose)
                 //to bar
-                .strafeToLinearHeading(new Vector2d(24, -8), Math.PI/4);
+                .strafeToLinearHeading(new Vector2d(14, -8), Math.PI/4);
         TrajectoryActionBuilder forwardsScore1 = toBasket.fresh()
                 //to bar
-                .strafeToConstantHeading(new Vector2d(28, -4));
+                .strafeToConstantHeading(new Vector2d(18, -4));
         TrajectoryActionBuilder backwardsScore1 = forwardsScore1.fresh()
                 //to bar
-                .strafeToConstantHeading(new Vector2d(24, -8));
+                .strafeToConstantHeading(new Vector2d(14, -8));
         TrajectoryActionBuilder pickup2 = backwardsScore1.fresh()
                 //to bar
-                .strafeToLinearHeading(new Vector2d(17, -26), -Math.PI/2);
+                .strafeToLinearHeading(new Vector2d(6.5, -25.5), -Math.PI/2);
         TrajectoryActionBuilder score2 = pickup2.fresh()
                 //to bar
-                .strafeToLinearHeading(new Vector2d(24, -8), Math.PI/4);
+                .strafeToLinearHeading(new Vector2d(14, -8), Math.PI/4);
         TrajectoryActionBuilder forwardsScore2 = score2.fresh()
                 //to bar
-                .strafeToConstantHeading(new Vector2d(28, -4));
+                .strafeToConstantHeading(new Vector2d(18, -4));
         TrajectoryActionBuilder backwardsScore2 = forwardsScore2.fresh()
                 //to bar
-                .strafeToConstantHeading(new Vector2d(24, -8));
+                .strafeToConstantHeading(new Vector2d(14, -8));
 
         TrajectoryActionBuilder pickup3 = backwardsScore2.fresh()
                 //to bar
-                .strafeToLinearHeading(new Vector2d(27, -26), -Math.PI/2);
+                .strafeToLinearHeading(new Vector2d(16, -26), -Math.PI/2);
         TrajectoryActionBuilder score3 = pickup3.fresh()
                 //to bar
-                .strafeToLinearHeading(new Vector2d(24, -8), Math.PI/4);
+                .strafeToLinearHeading(new Vector2d(14, -8), Math.PI/4);
         TrajectoryActionBuilder forwardsScore3 = score3.fresh()
                 //to bar
-                .strafeToConstantHeading(new Vector2d(28, -4));
+                .strafeToConstantHeading(new Vector2d(18, -4));
         TrajectoryActionBuilder backwardsScore3 = forwardsScore3.fresh()
                 //to bar
-                .strafeToConstantHeading(new Vector2d(24, -8));
+                .strafeToConstantHeading(new Vector2d(14, -8));
         TrajectoryActionBuilder toPark = backwardsScore3.fresh()
                 //to bar
-                .strafeToConstantHeading(new Vector2d(1, -49))
-                .turnTo(Math.PI);
-        TrajectoryActionBuilder toPark2 = toPark.fresh()
-                .strafeToConstantHeading(new Vector2d(-11, -49));
+                .turnTo(Math.PI)
+                .strafeToConstantHeading(new Vector2d(-12, -49))
+                .strafeToConstantHeading(new Vector2d(-20, -49));
 
 
 
@@ -604,6 +638,7 @@ public class Basket extends LinearOpMode {
         Actions.runBlocking(clawL.lSpecimenClose());
         Actions.runBlocking(vertRodR.vertRodRTransfer());
         Actions.runBlocking(vertRodL.vertRodLTransfer());
+        Actions.runBlocking(horiArm.horiArmStart());
 
         waitForStart();
         Action to_basket_action = toBasket.build();
@@ -618,7 +653,6 @@ public class Basket extends LinearOpMode {
         Action forwards_score3_action = forwardsScore3.build();
         Action backwards_score3_action = backwardsScore3.build();
         Action to_park_action = toPark.build();
-        Action to_park2_action = toPark2.build();
 
 
         if (isStopRequested()) return;
@@ -626,6 +660,7 @@ public class Basket extends LinearOpMode {
         Actions.runBlocking(
                 new SequentialAction(
                         new ParallelAction(
+//                                horiArm.horiArmStart(),
                                 to_basket_action,
                                 frArm.frArmToBucket(),
                                 flArm.flArmToBucket(),
@@ -793,9 +828,6 @@ public class Basket extends LinearOpMode {
                                 flArm.flArmToBar(),
                                 to_park_action
                         )
-
-//                        to_park2_action
-
                 )
 
 
