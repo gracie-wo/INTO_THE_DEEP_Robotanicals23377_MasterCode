@@ -824,8 +824,8 @@ public class Basket extends LinearOpMode {
                         backwards_score3_action,
 
                         new ParallelAction(
-                                frArm.frArmToBar(),
-                                flArm.flArmToBar(),
+                                frArm.frArmToZero(),
+                                flArm.flArmToZero(),
                                 to_park_action
                         )
                 )
