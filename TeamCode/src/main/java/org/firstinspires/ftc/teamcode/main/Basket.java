@@ -601,7 +601,7 @@ public class Basket extends LinearOpMode {
                 .strafeToConstantHeading(new Vector2d(14, -8));
         TrajectoryActionBuilder pickup2 = backwardsScore1.fresh()
                 //to bar
-                .strafeToLinearHeading(new Vector2d(6.5, -25.5), -Math.PI/2);
+                .strafeToLinearHeading(new Vector2d(7.5, -24), -Math.PI/2);
         TrajectoryActionBuilder score2 = pickup2.fresh()
                 //to bar
                 .strafeToLinearHeading(new Vector2d(14, -8), Math.PI/4);
@@ -614,7 +614,7 @@ public class Basket extends LinearOpMode {
 
         TrajectoryActionBuilder pickup3 = backwardsScore2.fresh()
                 //to bar
-                .strafeToLinearHeading(new Vector2d(16, -26), -Math.PI/2);
+                .strafeToLinearHeading(new Vector2d(16, -25.5), -Math.PI/2);
         TrajectoryActionBuilder score3 = pickup3.fresh()
                 //to bar
                 .strafeToLinearHeading(new Vector2d(14, -8), Math.PI/4);
